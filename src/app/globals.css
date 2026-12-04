@@ -514,9 +514,7 @@ section[id] {
   content: "";
 }
 
-.hero-copy {
-  animation: hero-in 650ms ease both;
-}
+.hero-copy { position: relative; }
 
 .hero-kicker {
   display: flex;
@@ -2264,7 +2262,6 @@ body {
   border-radius: 22px;
   background: color-mix(in srgb, var(--bg) 92%, transparent);
   box-shadow: var(--shadow-card-hover, var(--shadow));
-  animation: hero-in 650ms 120ms ease both;
 }
 .hs-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: 0.25rem 0.25rem 1rem; }
 .hs-eyebrow { margin: 0 0 0.2rem; color: var(--amber); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }

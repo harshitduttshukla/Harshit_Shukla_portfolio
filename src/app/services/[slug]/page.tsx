@@ -35,6 +35,19 @@ export default async function ServicePage({ params }: Props) {
   const path = `/services/${slug}`;
   const related = service.caseStudies.map(getCaseStudy).filter((c) => c !== undefined);
   const others = services.filter((s) => s.slug !== slug);
+  const relatedGuides: Record<string, { slug: string; title: string; text: string }[]> = {
+    "nextjs-development": [
+      { slug: "wordpress-to-nextjs-migration-seo", title: "WordPress to Next.js migration checklist", text: "URL mapping, redirects, content, launch and search monitoring." },
+      { slug: "core-web-vitals-guide", title: "Core Web Vitals explained", text: "Understand LCP, INP and CLS and how to improve them." },
+    ],
+    "seo-services": [
+      { slug: "core-web-vitals-guide", title: "Core Web Vitals explained", text: "A practical guide to page experience metrics." },
+      { slug: "wordpress-to-nextjs-migration-seo", title: "WordPress to Next.js migration checklist", text: "Protect valuable URLs and search signals during a rebuild." },
+    ],
+    "ai-app-development": [
+      { slug: "ai-chatbot-for-business-website", title: "AI chatbots for business websites", text: "When a chatbot is useful, what it needs and when to wait." },
+    ],
+  };
 
   const schema = {
     "@type": "Service",
@@ -98,6 +111,15 @@ export default async function ServicePage({ params }: Props) {
           <div className="card-grid">
             {related.map((c) => (
               <LinkCard key={c.slug} href={`/work/${c.slug}`} title={c.name} text={c.summary} meta={c.category} />
+            ))}
+          </div>
+        </Section>
+      ) : null}
+      {relatedGuides[slug] ? (
+        <Section title="Practical guides" label="Learn more">
+          <div className="card-grid">
+            {relatedGuides[slug].map((guide) => (
+              <LinkCard key={guide.slug} href={`/blog/${guide.slug}`} title={guide.title} text={guide.text} />
             ))}
           </div>
         </Section>

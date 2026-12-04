@@ -48,8 +48,8 @@ export function Hero() {
             <span>Bring Customers</span>
           </h1>
           <p className="hero-desc">
-            Business websites, SaaS products, AI apps and SEO services, designed,
-            built and launched for you. Fast, mobile-first and set up to rank on
+            I’m Harshit Shukla, a freelance web developer in Lucknow, India. I build business websites, SaaS products and AI apps, and provide SEO services, all
+            designed and launched for you. Fast, mobile-first and set up to rank on
             Google, with fixed quotes and a reply within one working day.
           </p>
           <div className="hero-actions">

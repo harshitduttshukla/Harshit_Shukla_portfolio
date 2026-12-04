@@ -235,46 +235,46 @@ export const morePosts: Post[] = [
   {
     slug: "core-web-vitals-guide",
     title: "Core Web Vitals explained for business owners",
-    metaTitle: "Core Web Vitals Explained (LCP, INP, CLS) for Business Owners",
+    metaTitle: "Core Web Vitals Explained: LCP, INP & CLS | Harshit Shukla",
     description:
-      "A plain-English guide to Google's Core Web Vitals (LCP, INP and CLS): what they measure, why they affect SEO and conversions, and the most common fixes.",
+      "A plain-English guide to Google's Core Web Vitals (LCP, INP and CLS): good thresholds, how to test real-user data and practical fixes for slow or unstable pages.",
     published: d,
-    updated: d,
+    updated: "2026-12-04",
     tags: ["Performance", "Technical SEO", "Core Web Vitals"],
     intro:
-      "Core Web Vitals are Google's way of measuring whether a page feels fast and stable to real visitors. They're a ranking factor, but more importantly, slow pages lose customers. Here's what the three metrics mean without the jargon.",
+      "Core Web Vitals are Google's way of measuring whether a page feels fast and stable to real visitors. They're a ranking factor, but more importantly, slow pages lose customers. Here's what LCP, INP and CLS mean, the good thresholds, and how to diagnose each one.",
     sections: [
       {
         heading: "LCP: how quickly the main content appears",
         paragraphs: [
-          "Largest Contentful Paint measures how long it takes for the biggest visible element, usually a hero image or headline, to load. Google considers under 2.5 seconds good.",
+          "Largest Contentful Paint measures how long it takes for the biggest visible element, usually a hero image or headline, to load. At the 75th percentile of real visits, 2.5 seconds or less is good; over 4 seconds is poor.",
           "Common fixes: compress and resize images, serve modern formats like WebP or AVIF, preload the hero image and use a fast host or CDN.",
         ],
       },
       {
         heading: "INP: how quickly the page responds",
         paragraphs: [
-          "Interaction to Next Paint measures the delay between a tap or click and the page visibly responding. Under 200 milliseconds is good.",
+          "Interaction to Next Paint measures the delay between a tap or click and the page visibly responding. At the 75th percentile, 200 milliseconds or less is good; over 500 milliseconds is poor.",
           "Common fixes: remove unnecessary third-party scripts, split large JavaScript bundles and avoid heavy work on the main thread.",
         ],
       },
       {
         heading: "CLS: whether the layout jumps around",
         paragraphs: [
-          "Cumulative Layout Shift measures unexpected movement, like a button moving just as you try to tap it. A score under 0.1 is good.",
+          "Cumulative Layout Shift measures unexpected movement, like a button moving just as you try to tap it. At the 75th percentile, 0.1 or less is good; over 0.25 is poor.",
           "Common fixes: set width and height on images and embeds, reserve space for ads and banners, and load fonts properly.",
         ],
       },
       {
         heading: "How to check your own site",
         paragraphs: [
-          "Open PageSpeed Insights and enter your URL. The “field data” section shows real-user results; the lab section shows suggestions. Google Search Console also has a Core Web Vitals report for the whole site.",
+          "Open PageSpeed Insights and enter your URL. The field data section shows real-user results over a rolling period when enough data exists; the lab section is a simulated test that helps diagnose problems. A good Lighthouse score does not prove that real users pass Core Web Vitals. Google Search Console also has a Core Web Vitals report for the whole site.",
         ],
       },
       {
         heading: "Why framework choice matters",
         paragraphs: [
-          "Sites built with modern frameworks like Next.js can pre-render pages, optimise images automatically and ship less JavaScript, which makes good Core Web Vitals much easier to achieve than on plugin-heavy themes.",
+          "Framework choice alone does not guarantee good results. A Next.js site can still ship too much JavaScript. Prioritise the largest image or headline for LCP, reduce long main-thread tasks for INP, and reserve space for images, fonts and embeds for CLS.",
         ],
       },
     ],
@@ -571,49 +571,20 @@ export const morePosts: Post[] = [
   },
   {
     slug: "wordpress-to-nextjs-migration-seo",
-    title: "Migrating from WordPress to Next.js without losing SEO",
-    metaTitle: "WordPress to Next.js Migration Without Losing SEO (Checklist)",
-    description:
-      "A step-by-step checklist for moving a WordPress site to Next.js while keeping rankings: URL mapping, 301 redirects, metadata, schema, sitemaps and post-launch monitoring.",
+    title: "WordPress to Next.js migration: a practical SEO checklist",
+    metaTitle: "WordPress to Next.js Migration: SEO Checklist | Harshit Shukla",
+    description: "Plan a WordPress to Next.js migration without losing important pages. A practical checklist for URL mapping, redirects, metadata, content, launch and Search Console monitoring.",
     published: d,
-    updated: d,
-    tags: ["Next.js", "WordPress", "Migration", "Technical SEO"],
-    intro:
-      "Moving from WordPress to Next.js can make a site dramatically faster and easier to maintain. The risk is losing rankings if URLs and metadata aren't carried over carefully. This checklist prevents that.",
+    updated: "2026-12-04",
+    tags: ["WordPress", "Next.js", "Migration", "SEO"],
+    intro: "A WordPress to Next.js migration is more than rebuilding the design. Search traffic depends on preserving the content, URLs and signals that already work. Here is the process I use to reduce avoidable migration risk.",
     sections: [
-      {
-        heading: "Before the migration",
-        paragraphs: [],
-        list: [
-          "Export every indexed URL from Search Console and your sitemap",
-          "Record titles, meta descriptions and H1s for each page",
-          "Note which pages bring the most traffic and backlinks",
-          "Benchmark current rankings and Core Web Vitals",
-        ],
-      },
-      {
-        heading: "During the build",
-        paragraphs: [],
-        list: [
-          "Keep existing URL slugs wherever possible",
-          "Create 301 redirects for any URL that changes",
-          "Recreate metadata, canonical tags and structured data",
-          "Migrate images with proper alt text",
-          "Generate a new XML sitemap and robots.txt",
-        ],
-      },
-      {
-        heading: "Launch day",
-        paragraphs: [
-          "Test redirects with a crawler, submit the new sitemap in Search Console and check that no page accidentally has a noindex tag.",
-        ],
-      },
-      {
-        heading: "After launch",
-        paragraphs: [
-          "Watch Search Console for crawl errors and traffic changes over the following weeks. Small fluctuations are normal; large drops usually point to a missed redirect or metadata problem that can be fixed quickly.",
-        ],
-      },
+      { heading: "Decide whether a migration is worthwhile", paragraphs: ["Move when you need a custom application, tighter control over rendering, or a different publishing workflow. A well-maintained WordPress site can also be fast and search-friendly. Compare the cost of rebuilding and ongoing editing before committing."] },
+      { heading: "Inventory pages before writing code", paragraphs: ["Export all published URLs, titles, descriptions, headings, images and canonical targets. Use Search Console to identify pages with clicks, impressions and external links. Include PDFs, category pages and pagination where relevant."], list: ["Record each old URL and its intended new URL in a spreadsheet.", "Keep valuable slugs unchanged when possible.", "Identify pages to merge or retire deliberately."] },
+      { heading: "Build the content and SEO foundations", paragraphs: ["Choose a CMS or content workflow that your team can actually maintain. Render important page content in HTML, set unique titles and descriptions, use canonical URLs, preserve useful structured data and create an XML sitemap. Check that robots rules and noindex settings match the launch plan."] },
+      { heading: "Redirect changed URLs", paragraphs: ["Use permanent server-side redirects for moved pages. Redirect each old URL to its closest relevant replacement, avoiding chains and blanket redirects to the homepage. Test old URLs, trailing slashes, query parameters and media links before launch."] },
+      { heading: "Launch and monitor", paragraphs: ["Crawl the staging build, verify mobile pages, forms and analytics, then launch. Submit the new sitemap and inspect important URLs in Search Console. Watch indexing, 404s, query traffic and Core Web Vitals over the following weeks. Some ranking movement is normal; no migration can guarantee unchanged rankings."] },
+      { heading: "What affects the cost?", paragraphs: ["The main cost drivers are the number of unique templates, the amount of content to migrate, custom WordPress features, integrations, CMS requirements and redirect complexity. A short audit and URL inventory are needed before a reliable fixed quote."] },
     ],
     relatedServices: ["nextjs-development", "seo-services"],
   },

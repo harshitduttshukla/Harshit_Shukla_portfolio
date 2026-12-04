@@ -7,9 +7,10 @@ type PageMetaInput = {
   path: string;
   type?: "website" | "article";
   publishedTime?: string;
+  modifiedTime?: string;
 };
 
-export function pageMetadata({ title, description, path, type = "website", publishedTime }: PageMetaInput): Metadata {
+export function pageMetadata({ title, description, path, type = "website", publishedTime, modifiedTime }: PageMetaInput): Metadata {
   const url = absoluteUrl(path);
   const images = [{ url: site.ogImage, width: 1200, height: 630, alt: `${site.name} — ${site.shortTitle}` }];
   return {
@@ -24,7 +25,7 @@ export function pageMetadata({ title, description, path, type = "website", publi
       locale: "en_IN",
       images,
       ...(type === "article"
-        ? { type: "article", publishedTime, modifiedTime: publishedTime, authors: [SITE_URL] }
+        ? { type: "article", publishedTime, modifiedTime: modifiedTime ?? publishedTime, authors: [SITE_URL] }
         : { type: "website" }),
     },
     twitter: {

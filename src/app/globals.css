@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 @theme {
   --color-background: #09090c;
   --color-foreground: #f5f1e8;
@@ -34,8 +42,8 @@
   --dim: #737373;
   --green: #16a34a;
   --error: #dc2626;
-  --display: var(--font-inter), "Inter", system-ui, sans-serif;
-  --sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --display: "Inter", system-ui, sans-serif;
+  --sans: "Inter", system-ui, sans-serif;
   --radius-sm: 10px;
   --radius: 14px;
   --radius-lg: 20px;

@@ -1,7 +1,6 @@
 import "./globals.css";
 import "./pages.css";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { LinkClickTracker } from "@/components/analytics/LinkClickTracker";
 import { Navbar } from "@/components/layout/Navbar";
@@ -10,11 +9,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { businessSchema, personSchema, websiteSchema } from "@/lib/seo";
 import { SITE_URL, site } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-
-const title = "Website Development, SEO & AI App Services | Harshit Shukla";
+const title = "Harshit Shukla | Freelance Web Developer & SEO Specialist in India";
 const description =
-  "Website development, SEO services, SaaS and AI app development for businesses in India and worldwide. Fast, SEO-ready websites from ₹15,000. Call +91 6388293612 for a free quote.";
+  "Harshit Shukla is a freelance web developer in Lucknow, India. Hire me for Next.js websites, SaaS and AI apps, technical SEO and WordPress migrations.";
 
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
@@ -68,7 +65,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`scroll-smooth ${inter.variable}`} suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

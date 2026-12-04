@@ -1,0 +1,64 @@
+# Harshit Shukla: Freelance Web Developer, AI Engineer & SEO Specialist
+
+> Harshit Shukla is a freelance full-stack developer based in Lucknow, India, working remotely with businesses in India, the USA, UK, UAE, Canada, Australia and Europe. He builds business websites, Next.js web apps, SaaS MVPs, AI/LLM applications and backend APIs, and provides technical SEO services. Websites start from about ₹15,000 in India; international projects are quoted in USD, GBP, AED, AUD or CAD.
+
+## Key facts
+- Name: Harshit Shukla
+- Role: Freelance Full-Stack Developer, AI Engineer & SEO Specialist
+- Location: Lucknow, Uttar Pradesh, India (works remotely worldwide)
+- Phone / WhatsApp: +91-6388293612
+- Email: harshitshukla6388@gmail.com
+- Stack: Next.js, React, TypeScript, Node.js, FastAPI, PostgreSQL, AWS, Docker, OpenAI/Claude/Gemini APIs
+- Profiles: https://github.com/harshitduttshukla, https://www.linkedin.com/in/harshitshukla2/, https://x.com/Harshitshukla63
+
+## Services
+- [Full-Stack Development](https://harshitshukla.dev/services/full-stack-development): One developer for the interface, the API and the database — built, shipped and handed over properly.
+- [Next.js Development](https://harshitshukla.dev/services/nextjs-development): Fast, SEO-friendly Next.js sites and apps with the right mix of SSR, SSG and client rendering.
+- [Backend & API Development](https://harshitshukla.dev/services/backend-api-development): Node.js and FastAPI backends with secure auth, clean REST APIs and payment integrations.
+- [SaaS & MVP Development](https://harshitshukla.dev/services/saas-development): Multi-tenant SaaS products and MVPs scoped to launch quickly without painting you into a corner.
+- [AI App Development](https://harshitshukla.dev/services/ai-app-development): LLM-powered chatbots, agents and document workflows using Claude, OpenAI, Gemini and OpenRouter.
+- [SEO Services](https://harshitshukla.dev/services/seo-services): Technical SEO audits, on-page optimisation, schema and reporting — from a developer who fixes the code.
+- [Business Website Development](https://harshitshukla.dev/services/website-development): Fast, SEO-ready business websites with forms and WhatsApp built in to turn visitors into enquiries.
+- [Deployment & DevOps](https://harshitshukla.dev/services/deployment-devops): Docker, AWS EC2/RDS, CI/CD pipelines, domains and SSL — so your app ships reliably.
+
+## Case studies
+- [Apartment Booking & Reservation Management System](https://harshitshukla.dev/work/apartment-booking-system): A multi-tenant SaaS system for managing properties, clients, reservations, invoices and room availability across Host, Admin and Client roles.
+- [OBD Smart Diagnostics Dashboard](https://harshitshukla.dev/work/obd-smart-dashboard): An automotive diagnostics platform for managing large technical datasets, vehicle commands, products and uploaded records — built as an early engineer.
+- [Cyber Shield Pro Website](https://harshitshukla.dev/work/cyber-shield-pro-website): A production web presence for a cybersecurity and internet exposure management product, built with Next.js.
+- [Vrumo Vehicle Care Platform](https://harshitshukla.dev/work/vrumo-vehicle-care): A doorstep vehicle-care platform connecting customers with wash, maintenance, insurance and buy/sell services across web and mobile.
+- [Job Outreach Agent](https://harshitshukla.dev/work/job-outreach-agent): An AI-assisted workspace that turns resume context and lead research into structured, personalised outreach with tracking and follow-ups.
+- [Homeland Investment Platform](https://harshitshukla.dev/work/homeland-investment-platform): A production wealth-management platform giving administrators and investors role-specific views of onboarding, portfolios, documents and financial activity.
+- [SEO Content Intelligence](https://harshitshukla.dev/work/seo-content-intelligence): A multi-tenant content operating system that connects business strategy, keyword intelligence, SEO rules, content architecture and governed AI workflows.
+- [BrainFry](https://harshitshukla.dev/work/brainfry-app): A digital wellness product designed to reduce compulsive short-form video use on Android.
+
+## Hire by region
+- [India](https://harshitshukla.dev/hire/freelance-web-developer-india): Hire a freelance web developer in India for websites, web apps, SaaS and SEO. Remote across Bengaluru, Delhi NCR, Mumbai, Pune, Hyderabad and beyond. INR pricing.
+- [USA](https://harshitshukla.dev/hire/remote-developer-for-usa): Hire a remote full-stack, Next.js and AI developer from India for US startups. Overlap with EST/PST mornings, USD pricing, async-first communication.
+- [UK](https://harshitshukla.dev/hire/remote-developer-for-uk): Remote full-stack and Next.js developer for UK businesses and agencies. Strong GMT/BST overlap, GBP pricing, GDPR-aware builds and technical SEO.
+- [UAE](https://harshitshukla.dev/hire/remote-developer-for-uae): Remote web, app and SEO developer for businesses in Dubai, Abu Dhabi and the UAE. Near-identical time zone to India, AED pricing, WhatsApp-first communication.
+- [Lucknow](https://harshitshukla.dev/hire/web-developer-lucknow): Freelance web developer based in Lucknow, Uttar Pradesh. Business websites, web apps and local SEO for Lucknow businesses — with in-person meetings available.
+- [Australia](https://harshitshukla.dev/hire/remote-developer-for-australia): Hire a remote freelance web developer for Australian businesses: websites, web apps, SaaS MVPs and SEO, with working-hour overlap for Sydney, Melbourne, Brisbane and Perth.
+- [Canada](https://harshitshukla.dev/hire/remote-developer-for-canada): Remote freelance web developer for Canadian startups and businesses in Toronto, Vancouver, Montreal and beyond: websites, web apps, SaaS MVPs, AI apps and SEO.
+
+## Guides
+- [How much does website development cost in India?](https://harshitshukla.dev/blog/website-development-cost-india): A practical guide to website development costs in India: what drives the price, typical ranges by website type, and how to avoid paying for the wrong things.
+- [Next.js vs WordPress for a business website](https://harshitshukla.dev/blog/nextjs-vs-wordpress-business-website): Should your business website be built with Next.js or WordPress? A developer's comparison of speed, SEO, security, editing and cost.
+- [How to build a SaaS MVP without wasting months](https://harshitshukla.dev/blog/how-to-build-saas-mvp): A practical, step-by-step approach to building a SaaS MVP: scoping, multi-tenant foundations, auth, billing and launching to real users quickly.
+- [Local SEO checklist for small businesses](https://harshitshukla.dev/blog/local-seo-checklist-small-business): A practical local SEO checklist: Google Business Profile, consistent NAP details, local landing pages, schema markup, reviews and tracking.
+- [Cost to hire a web developer in the US vs a remote developer from India](https://harshitshukla.dev/blog/cost-to-hire-web-developer-usa-vs-offshore): Compare the real cost of hiring a US-based web developer, a US agency or a remote freelance developer from India, and how US startups get senior work for less.
+- [Why is my website not showing on Google? 9 common reasons and fixes](https://harshitshukla.dev/blog/why-website-not-showing-on-google): Your new website isn't appearing in Google search? Here are the nine most common causes, from noindex tags to missing sitemaps, and exactly how to fix each one.
+- [Freelance developer vs agency: which should you hire?](https://harshitshukla.dev/blog/freelance-developer-vs-agency): Comparing a freelance web developer with a development agency on cost, speed, communication, risk and quality, so you can choose the right fit for your project.
+- [12 questions to ask before hiring a web developer](https://harshitshukla.dev/blog/questions-to-ask-before-hiring-web-developer): A practical checklist of questions to ask any web developer before you hire them, covering portfolio, ownership, SEO, timelines, payments and support.
+- [Core Web Vitals explained for business owners](https://harshitshukla.dev/blog/core-web-vitals-guide): A plain-English guide to Google's Core Web Vitals (LCP, INP and CLS): good thresholds, how to test real-user data and practical fixes for slow or unstable pages.
+- [Should you add an AI chatbot to your business website?](https://harshitshukla.dev/blog/ai-chatbot-for-business-website): When an AI chatbot actually helps a business website, what it can and can't do, how it's built with your own data, and what to consider before adding one.
+- [Schema markup for small businesses: a practical guide](https://harshitshukla.dev/blog/schema-markup-guide-small-business): What schema markup is, which types matter for small business websites (LocalBusiness, Service, FAQ, Review), and how structured data helps search visibility.
+- [Website maintenance checklist: what to check every month](https://harshitshukla.dev/blog/website-maintenance-checklist): A simple monthly and yearly website maintenance checklist covering backups, security updates, speed, SEO, broken links and forms, so your site keeps working.
+- [How much does it cost to build a SaaS MVP?](https://harshitshukla.dev/blog/saas-mvp-development-cost): What determines the cost of building a SaaS MVP: features, user roles, payments, integrations and AI. Typical budget ranges and how to keep the first version lean.
+- [Hiring a remote developer from India: a guide for US, UK and UAE businesses](https://harshitshukla.dev/blog/hire-remote-developer-from-india): How businesses in the USA, UK, UAE and Europe can hire a remote freelance developer in India: time zones, payments, contracts, communication and avoiding common risks.
+- [How to build a landing page that converts visitors into enquiries](https://harshitshukla.dev/blog/landing-page-that-converts): The essential elements of a landing page that converts: clear headline, proof, a single call to action, speed and mobile design, with a practical checklist.
+- [WordPress to Next.js migration: a practical SEO checklist](https://harshitshukla.dev/blog/wordpress-to-nextjs-migration-seo): Plan a WordPress to Next.js migration without losing important pages. A practical checklist for URL mapping, redirects, metadata, content, launch and Search Console monitoring.
+- [How to optimise your Google Business Profile to get more calls](https://harshitshukla.dev/blog/google-business-profile-optimization): Step-by-step tips to optimise your Google Business Profile: categories, services, photos, reviews, posts and consistency with your website for better local rankings.
+
+## Contact
+- [Contact page](https://harshitshukla.dev/contact)
+- [Pricing](https://harshitshukla.dev/pricing)

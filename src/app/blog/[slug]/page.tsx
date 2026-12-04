@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: `/blog/${slug}`,
     type: "article",
     publishedTime: post.published,
+    modifiedTime: post.updated,
   });
 }
 
@@ -36,6 +37,9 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound();
   const path = `/blog/${slug}`;
   const related = post.relatedServices.map(getService).filter((s) => s !== undefined);
+  const relatedPosts = posts
+    .filter((candidate) => candidate.slug !== post.slug && candidate.tags.some((tag) => post.tags.includes(tag)))
+    .slice(0, 3);
 
   const schema = {
     "@type": "BlogPosting",
@@ -97,6 +101,15 @@ export default async function PostPage({ params }: Props) {
           ))}
         </div>
       </Section>
+      {relatedPosts.length ? (
+        <Section title="Related guides" label="Keep reading">
+          <div className="card-grid">
+            {relatedPosts.map((candidate) => (
+              <LinkCard key={candidate.slug} href={`/blog/${candidate.slug}`} title={candidate.title} text={candidate.description} />
+            ))}
+          </div>
+        </Section>
+      ) : null}
     </PageShell>
   );
 }

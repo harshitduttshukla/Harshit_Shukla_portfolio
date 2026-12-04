@@ -18,9 +18,9 @@ const entry = (path: string, priority: number, changeFrequency: Entry["changeFre
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    entry("/", 1),
+    entry("/", 1, "monthly", "2026-12-04"),
     entry("/services", 0.9),
-    ...services.map((s) => entry(`/services/${s.slug}`, 0.9)),
+    ...services.map((s) => entry(`/services/${s.slug}`, 0.9, "monthly", ["nextjs-development", "ai-app-development", "seo-services"].includes(s.slug) ? "2026-12-04" : CONTENT_UPDATED)),
     entry("/work", 0.8),
     ...caseStudies.map((c) => entry(`/work/${c.slug}`, 0.7)),
     entry("/hire", 0.8),

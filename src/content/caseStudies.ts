@@ -18,6 +18,23 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "reelsave-instagram-reels-downloader",
+    name: "ReelSave – Instagram Reels Downloader",
+    category: "SaaS web app",
+    status: "Live in 11 languages",
+    metaTitle: "ReelSave Instagram Reels Downloader Case Study | Harshit Shukla",
+    metaDescription: "How I built ReelSave, a multilingual Next.js Instagram Reels downloader with a server-side media API, rate limiting and localized search pages.",
+    summary: "A free web app for downloading public Instagram Reels as MP4 with audio, without an app or account.",
+    challenge: ["Make a simple mobile download flow work across devices and languages.", "Keep media requests reliable while controlling abuse and server load."],
+    solution: ["Built a Next.js interface and server-side media API with rate limiting.", "Localized the interface and guides for 11 languages with language-specific pages and hreflang."],
+    features: ["Public Reel MP4 downloads with audio", "Localized interface and guides", "Mobile and desktop support", "Rate-limited server-side API"],
+    highlights: [{ value: "11", label: "Supported languages" }, { value: "50+", label: "Localized landing pages" }],
+    role: "Designed and built the downloader, API, multilingual content architecture and deployment.",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+    services: ["nextjs-development", "full-stack-development", "seo-services"],
+    links: [{ label: "Live website", href: "https://reelsave.vrumo.in" }],
+  },
+  {
     slug: "apartment-booking-system",
     name: "Apartment Booking & Reservation Management System",
     category: "SaaS platform",

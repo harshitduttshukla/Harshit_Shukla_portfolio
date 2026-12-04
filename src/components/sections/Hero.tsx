@@ -84,7 +84,7 @@ export function Hero() {
           <ul className="hs-grid">
             {heroServices.map(({ href, name, note, Icon }) => (
               <li key={href}>
-                <Link href={href} className="hs-card">
+                <Link href={href} className="hs-card" prefetch={false}>
                   <span className="hs-icon"><Icon size={19} aria-hidden="true" /></span>
                   <span className="hs-name">{name}</span>
                   <span className="hs-note">{note}</span>

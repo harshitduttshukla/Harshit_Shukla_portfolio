@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/services", 0.9),
     ...services.map((s) => entry(`/services/${s.slug}`, 0.9, "monthly", ["nextjs-development", "ai-app-development", "seo-services"].includes(s.slug) ? "2026-12-04" : CONTENT_UPDATED)),
     entry("/work", 0.8),
-    ...caseStudies.map((c) => entry(`/work/${c.slug}`, 0.7)),
+    ...caseStudies.map((c) => entry(`/work/${c.slug}`, 0.7, "monthly", c.slug === "reelsave-instagram-reels-downloader" ? "2026-12-04" : CONTENT_UPDATED)),
     entry("/hire", 0.8),
     ...locations.map((l) => entry(`/hire/${l.slug}`, 0.8)),
     entry("/pricing", 0.8),

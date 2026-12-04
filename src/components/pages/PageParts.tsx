@@ -71,8 +71,8 @@ export function LinkCard({ href, title, text, meta }: { href: string; title: str
         <Link href={href}>{title}</Link>
       </h3>
       <p>{text}</p>
-      <Link href={href} className="text-link" aria-label={`Read more about ${title}`}>
-        Read more <ArrowRight size={15} />
+      <Link href={href} className="text-link">
+        Explore {title} <ArrowRight size={15} aria-hidden="true" />
       </Link>
     </article>
   );

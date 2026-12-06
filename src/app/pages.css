@@ -2,7 +2,7 @@
 .page-hero {
   padding-top: clamp(7.5rem, 12vw, 9.5rem);
   padding-bottom: clamp(3rem, 6vw, 4.5rem);
-  background: radial-gradient(ellipse 37rem 19rem at 88% 0%, var(--glow-soft), transparent 76%), var(--bg);
+  background: var(--bg);
 }
 
 .page-hero h1 {

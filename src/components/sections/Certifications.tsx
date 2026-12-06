@@ -1,6 +1,3 @@
-"use client";
-
-import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
 import { Award, CloudCog, GraduationCap } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -30,22 +27,8 @@ const credentials = [
 
 function CredentialCard({ credential }: { credential: (typeof credentials)[number] }) {
   const { icon: Icon, title, issuer, date, tone } = credential;
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const spotlight = useMotionTemplate`radial-gradient(9rem circle at ${x}px ${y}px, var(--credential-glow), transparent)`;
-
   return (
-    <article
-      className="credential-card"
-      data-tone={tone}
-      onPointerMove={(event) => {
-        if (event.pointerType !== "mouse") return;
-        const { left, top } = event.currentTarget.getBoundingClientRect();
-        x.set(event.clientX - left);
-        y.set(event.clientY - top);
-      }}
-    >
-      <motion.div className="credential-spotlight" style={{ backgroundImage: spotlight }} aria-hidden="true" />
+    <article className="credential-card" data-tone={tone}>
       <div className="credential-top">
         <span className="credential-icon"><Icon size={21} strokeWidth={1.7} aria-hidden="true" /></span>
         <span className="credential-date">{date}</span>

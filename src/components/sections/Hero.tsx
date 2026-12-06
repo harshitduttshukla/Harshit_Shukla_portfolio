@@ -20,8 +20,6 @@ export function Hero() {
         <div className="hero-copy">
           <div className="hero-kicker">
             <span>Web Development · SEO · AI</span>
-            <span className="kicker-line" aria-hidden="true" />
-            <span>India &amp; worldwide</span>
           </div>
           <h1>
             <span>Websites &amp; Web Apps</span>

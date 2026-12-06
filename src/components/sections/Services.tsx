@@ -1,23 +1,16 @@
-import {
-  Bot,
-  CloudCog,
-  Code2,
-  LayoutDashboard,
-  PanelsTopLeft,
-  Search,
-  ServerCog,
-} from "lucide-react";
+import { ArrowRight, ChevronDown, Phone } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { site } from "@/lib/site";
 
 const services = [
   {
-    icon: Code2,
+    icon: "code-block",
+    color: "blue",
     slug: "full-stack-development",
     title: "Full-Stack Web Development",
     description:
-      "Responsive products built across the interface, application layer, and data model.",
+      "Custom web apps with React, Next.js, and TypeScript.",
     capabilities: [
       "React",
       "Next.js",
@@ -27,11 +20,12 @@ const services = [
     ],
   },
   {
-    icon: ServerCog,
+    icon: "database",
+    color: "teal",
     slug: "backend-api-development",
     title: "Backend & API Development",
     description:
-      "Secure application backends, integrations, and well-structured data workflows.",
+      "APIs, databases, authentication, and third-party integrations.",
     capabilities: [
       "Node.js",
       "Express",
@@ -43,11 +37,12 @@ const services = [
     ],
   },
   {
-    icon: LayoutDashboard,
+    icon: "squares-four",
+    color: "violet",
     slug: "saas-development",
     title: "SaaS & Admin Dashboards",
     description:
-      "Operational tools that make complex data and business workflows easier to manage.",
+      "Admin dashboards, client portals, and tools for managing operations.",
     capabilities: [
       "Admin panels",
       "Client portals",
@@ -57,11 +52,12 @@ const services = [
     ],
   },
   {
-    icon: Bot,
+    icon: "robot",
+    color: "rose",
     slug: "ai-app-development",
     title: "AI & LLM Applications",
     description:
-      "Practical AI workflows connected to real application and communication systems.",
+      "AI features for processing documents and automating tasks.",
     capabilities: [
       "LLM integrations",
       "Anthropic Claude",
@@ -71,11 +67,12 @@ const services = [
     ],
   },
   {
-    icon: Search,
+    icon: "chart-line-up",
+    color: "ochre",
     slug: "seo-services",
     title: "SEO Optimization",
     description:
-      "Technical SEO audits and fixes, on-page optimisation, schema and reporting so customers find you on Google.",
+      "Technical audits, on-page fixes, and Google Search Console reporting.",
     capabilities: [
       "Technical SEO audit",
       "On-page SEO",
@@ -86,11 +83,12 @@ const services = [
     ],
   },
   {
-    icon: PanelsTopLeft,
+    icon: "browser",
+    color: "indigo",
     slug: "website-development",
     title: "Website Development",
     description:
-      "Fast, responsive websites with clear content architecture and production-ready polish.",
+      "Responsive websites for businesses and products.",
     capabilities: [
       "Business websites",
       "Product websites",
@@ -100,11 +98,12 @@ const services = [
     ],
   },
   {
-    icon: CloudCog,
+    icon: "cloud-arrow-up",
+    color: "green",
     slug: "deployment-devops",
     title: "Deployment & DevOps",
     description:
-      "From local development to a maintainable production environment and release workflow.",
+      "Hosting, databases, and automated deployments.",
     capabilities: [
       "Docker",
       "AWS EC2/RDS",
@@ -117,46 +116,52 @@ const services = [
 
 type Service = (typeof services)[number];
 
-function ServiceCard({ service }: { service: Service }) {
-  const Icon = service.icon;
-
+function ServiceRow({ service }: { service: Service }) {
   return (
-    <article className="service-card">
-      <div className="service-icon" aria-hidden="true">
-        <Icon size={21} strokeWidth={1.8} />
+    <details className="service-row" name="build-services">
+      <summary className="service-row-summary">
+        <span className="service-row-icon" data-color={service.color} aria-hidden="true">
+          <Image src={`/icons/services/${service.icon}.svg`} alt="" width={24} height={24} unoptimized />
+        </span>
+        <span className="service-row-text">
+          <strong>{service.title}</strong>
+          <span className="service-row-description">{service.description}</span>
+        </span>
+        <ChevronDown className="service-row-chevron" size={17} aria-hidden="true" />
+      </summary>
+      <div className="service-row-content">
+        <ul className="capability-list" aria-label={`${service.title} capabilities`}>
+          {service.capabilities.map((capability) => (
+            <li key={capability}>{capability}</li>
+          ))}
+        </ul>
+        <Link href={`/services/${service.slug}`} className="text-link" aria-label={`View ${service.title} service`}>
+          View service <ArrowRight size={15} aria-hidden="true" />
+        </Link>
       </div>
-      <h3>
-        <Link href={`/services/${service.slug}`}>{service.title}</Link>
-      </h3>
-      <p>{service.description}</p>
-      <ul className="capability-list" aria-label={`${service.title} capabilities`}>
-        {service.capabilities.map((capability) => (
-          <li key={capability}>{capability}</li>
-        ))}
-      </ul>
-    </article>
+    </details>
   );
 }
 
 export function Services() {
   return (
-    <section id="services" className="portfolio-section section-surface">
+    <section id="services" className="portfolio-section section-surface build-section" aria-labelledby="build-title">
       <div className="section-container">
-        <SectionHeading
-          eyebrow="Services"
-          title="What I Can Build"
-          description="From idea to production — I design, build, deploy and optimise web products for search."
-        />
-        <div className="services-grid">
+        <h2 id="build-title">What I Can Build</h2>
+        <div className="service-rows">
           {services.map((service) => (
-            <ServiceCard key={service.title} service={service} />
+            <ServiceRow key={service.slug} service={service} />
           ))}
         </div>
-        <p style={{ marginTop: "2rem" }}>
+        <div className="build-section-actions">
           <Link href="/services" className="text-link">
             See all services <ArrowRight size={15} aria-hidden="true" />
           </Link>
-        </p>
+          <a href={`tel:${site.phone.replace(/-/g, "")}`} className="build-section-call">
+            <Phone size={14} aria-hidden="true" />
+            Call {site.phone.replace("+91-", "+91 ")}
+          </a>
+        </div>
       </div>
     </section>
   );

@@ -1,26 +1,7 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Bot,
-  Globe,
-  Layers,
-  MessageCircle,
-  Phone,
-  Rocket,
-  Search,
-  Server,
-} from "lucide-react";
+import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
+import { Services } from "@/components/sections/Services";
 import { site } from "@/lib/site";
-
-const heroServices = [
-  { href: "/services/website-development", name: "Business Websites", note: "Fast, SEO-ready sites that bring enquiries", Icon: Globe },
-  { href: "/services/seo-services", name: "SEO Services", note: "Technical audits, on-page SEO, local SEO", Icon: Search },
-  { href: "/services/saas-development", name: "SaaS & MVP Development", note: "From idea to launched product", Icon: Rocket },
-  { href: "/services/ai-app-development", name: "AI App Development", note: "Chatbots, LLM tools, automation", Icon: Bot },
-  { href: "/services/full-stack-development", name: "Full-Stack Web Apps", note: "Dashboards, portals, booking systems", Icon: Layers },
-  { href: "/services/backend-api-development", name: "Backend & APIs", note: "Node.js, FastAPI, PostgreSQL", Icon: Server },
-];
 
 const proofPoints = [
   "8+ shipped projects",
@@ -70,39 +51,9 @@ export function Hero() {
             <span>Websites from ₹15,000</span>
           </div>
         </div>
-
-        <div className="hs-panel" aria-label="Services">
-          <div className="hs-head">
-            <div>
-              <p className="hs-eyebrow">Services</p>
-              <p className="hs-title">What I can build for you</p>
-            </div>
-            <Link href="/services" className="hs-all">
-              View all <ArrowUpRight size={14} aria-hidden="true" />
-            </Link>
-          </div>
-          <ul className="hs-grid">
-            {heroServices.map(({ href, name, note, Icon }) => (
-              <li key={href}>
-                <Link href={href} className="hs-card" prefetch={false}>
-                  <span className="hs-icon"><Icon size={19} aria-hidden="true" /></span>
-                  <span className="hs-name">{name}</span>
-                  <span className="hs-note">{note}</span>
-                  <ArrowUpRight className="hs-arrow" size={16} aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <a href={`tel:${site.phone.replace(/-/g, "")}`} className="hs-call">
-            <span className="hs-call-icon"><Phone size={16} aria-hidden="true" /></span>
-            <span>
-              <small>Not sure what you need?</small>
-              <strong>Free call · {site.phone.replace("+91-", "+91 ")}</strong>
-            </span>
-            <ArrowRight size={16} aria-hidden="true" />
-          </a>
-        </div>
       </div>
+
+      <Services />
 
       <div className="section-container credibility-strip" aria-label="Core experience">
         <span className="credibility-label">Why clients hire me</span>

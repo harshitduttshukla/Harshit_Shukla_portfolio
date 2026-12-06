@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { LinkCard, PageShell, Section } from "@/components/pages/PageParts";
-import { caseStudies } from "@/content/caseStudies";
+import { Companies } from "@/components/sections/Companies";
+import { ProjectCard } from "@/components/sections/ProjectCard";
+import { caseStudies, liveProjects } from "@/content/caseStudies";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -15,19 +17,26 @@ export default function WorkPage() {
     <PageShell
       crumbs={[{ name: "Home", path: "/" }, { name: "Work", path: "/work" }]}
       eyebrow="Work"
-      title="Case studies: products and systems I've built"
+      title="Work"
       intro={[
-        "Production applications, client work and my own products spanning SaaS, backend systems, dashboards, AI workflows and mobile.",
-        "Each case study covers the problem, what I built, my role and the technology used.",
+        "Web products, dashboards and client projects I’ve built. Each case study shows my role and the work involved.",
       ]}
     >
-      <Section title="Selected case studies" label="Portfolio">
+      <Section title="Live products" label="Selected work">
+        <div className="project-image-grid">
+          {liveProjects.map((project) => (
+            <ProjectCard key={project.name} project={project} />
+          ))}
+        </div>
+      </Section>
+      <Section title="More case studies" label="Other work">
         <div className="card-grid">
-          {caseStudies.map((c) => (
+          {caseStudies.filter((c) => !c.links.some((link) => /Live (website|application)/i.test(link.label))).map((c) => (
             <LinkCard key={c.slug} href={`/work/${c.slug}`} title={c.name} text={c.summary} meta={c.category} />
           ))}
         </div>
       </Section>
+      <Companies />
     </PageShell>
   );
 }

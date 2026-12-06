@@ -1,34 +1,39 @@
-import { Bot, Braces, Cloud, Code2, Database, Server } from "lucide-react";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ArrowUpRight, Bot, Braces, ChevronDown, Cloud, Code2, Database, Server, Terminal } from "lucide-react";
 
 const skillGroups = [
   {
     icon: Code2,
+    color: "blue",
     title: "Frontend",
     skills: ["React", "Next.js", "TypeScript", "React Native", "Tailwind CSS", "Expo", "HTML / CSS"],
   },
   {
     icon: Server,
+    color: "teal",
     title: "Backend",
     skills: ["Node.js", "Express", "FastAPI", "Python", "REST APIs", "JWT", "RBAC"],
   },
   {
     icon: Bot,
+    color: "rose",
     title: "AI",
     skills: ["Anthropic Claude", "OpenRouter", "LLM APIs", "Agentic workflows", "Document processing"],
   },
   {
     icon: Database,
+    color: "violet",
     title: "Databases",
     skills: ["PostgreSQL", "MongoDB", "MySQL", "SQLAlchemy"],
   },
   {
     icon: Cloud,
+    color: "green",
     title: "Cloud & DevOps",
     skills: ["Docker", "Docker Compose", "AWS EC2", "AWS RDS", "CI/CD", "Vercel"],
   },
   {
     icon: Braces,
+    color: "indigo",
     title: "Languages & Tools",
     skills: ["TypeScript", "JavaScript", "Python", "C++", "Kotlin", "Git", "Linux"],
   },
@@ -36,36 +41,52 @@ const skillGroups = [
 
 export function Skills() {
   return (
-    <section id="skills" className="portfolio-section">
+    <section id="skills" className="portfolio-section skills-section" aria-labelledby="skills-title">
       <div className="section-container">
-        <SectionHeading
-          eyebrow="Technical toolkit"
-          title="The stack behind the work"
-          description="Technologies used across the production applications, internships, and products shown above."
-        />
-        <div className="skills-grid">
-          {skillGroups.map(({ icon: Icon, title, skills }) => (
-            <article className="skill-card" key={title}>
-              <div className="skill-card-head">
-                <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
-                <h3>{title}</h3>
+        <h2 id="skills-title">Technical toolkit</h2>
+        <div className="service-rows">
+          {skillGroups.map(({ icon: Icon, color, title, skills }) => (
+            <details className="service-row" name="technical-toolkit" key={title}>
+              <summary className="service-row-summary">
+                <span className="service-row-icon" data-color={color} aria-hidden="true">
+                  <Icon size={20} />
+                </span>
+                <span className="service-row-text">
+                  <strong>{title}</strong>
+                  <span className="service-row-description">{skills.slice(0, 3).join(", ")}</span>
+                </span>
+                <ChevronDown className="service-row-chevron" size={17} aria-hidden="true" />
+              </summary>
+              <div className="service-row-content">
+                <ul className="capability-list" aria-label={`${title} skills`}>
+                  {skills.map((skill) => <li key={skill}>{skill}</li>)}
+                </ul>
               </div>
-              <div className="skill-tags">
-                {skills.map((skill) => <span className="skill-tag" key={skill}>{skill}</span>)}
-              </div>
-            </article>
+            </details>
           ))}
-        </div>
-        <div className="coding-strip">
-          <div>
-            <span className="section-label">Problem solving</span>
-            <h3>Data Structures & Algorithms</h3>
-            <p>C++ · Striver&apos;s A2Z DSA Sheet · 250+ problems solved</p>
-          </div>
-          <div className="coding-links">
-            <a href="https://leetcode.com/u/harshitshukla6388/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a>
-            <a href="https://codeforces.com/profile/shukla.ji" target="_blank" rel="noopener noreferrer">Codeforces ↗</a>
-          </div>
+          <details className="service-row" name="technical-toolkit">
+            <summary className="service-row-summary">
+              <span className="service-row-icon" data-color="ochre" aria-hidden="true">
+                <Terminal size={20} />
+              </span>
+              <span className="service-row-text">
+                <strong>Data Structures &amp; Algorithms</strong>
+                <span className="service-row-description">C++ · 250+ problems solved</span>
+              </span>
+              <ChevronDown className="service-row-chevron" size={17} aria-hidden="true" />
+            </summary>
+            <div className="service-row-content">
+              <p className="toolkit-note">Practice includes Striver&apos;s A2Z DSA Sheet.</p>
+              <div className="toolkit-links">
+                <a className="text-link" href="https://leetcode.com/u/harshitshukla6388/" target="_blank" rel="noopener noreferrer">
+                  LeetCode <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+                <a className="text-link" href="https://codeforces.com/profile/shukla.ji" target="_blank" rel="noopener noreferrer">
+                  Codeforces <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </section>

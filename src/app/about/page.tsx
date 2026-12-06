@@ -69,7 +69,6 @@ export default function AboutPage() {
         <div className="related-links">
           <Link className="text-link" href="/work">Read case studies</Link>
           <Link className="text-link" href="/services">Explore services</Link>
-          <a className="text-link" href="/Harshit_Shukla_Resume.pdf" target="_blank" rel="noopener noreferrer">View résumé</a>
         </div>
       </Section>
     </PageShell>

@@ -6,6 +6,7 @@ export type CaseStudy = {
   metaTitle: string;
   metaDescription: string;
   summary: string;
+  previewImage?: string;
   challenge: string[];
   solution: string[];
   features: string[];
@@ -20,6 +21,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "reelsave-instagram-reels-downloader",
     name: "ReelSave – Instagram Reels Downloader",
+    previewImage: "/projects/reelsave-hero.webp",
     category: "SaaS web app",
     status: "Live in 11 languages",
     metaTitle: "ReelSave Instagram Reels Downloader Case Study | Harshit Shukla",
@@ -76,6 +78,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "obd-smart-dashboard",
     name: "OBD Smart Diagnostics Dashboard",
+    previewImage: "/projects/obdsmart-hero.webp",
     category: "Data dashboard",
     status: "Production dashboard",
     metaTitle: "Case Study: OBD Smart Automotive Diagnostics Dashboard | Harshit Shukla",
@@ -109,42 +112,15 @@ export const caseStudies: CaseStudy[] = [
     tech: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Docker", "GitHub Actions"],
     services: ["full-stack-development", "backend-api-development", "deployment-devops"],
     links: [
+      { label: "Live website", href: "https://obdsmart.com/" },
       { label: "Frontend source", href: "https://github.com/ashishdev3355/Dashboard-1" },
       { label: "Backend source", href: "https://github.com/ashishdev3355/dashbordbackend" },
     ],
   },
   {
-    slug: "cyber-shield-pro-website",
-    name: "Cyber Shield Pro Website",
-    category: "Production website",
-    status: "Live production website",
-    metaTitle: "Case Study: Cyber Shield Pro Next.js Website | Harshit Shukla",
-    metaDescription:
-      "A responsive Next.js production website for a cybersecurity product, with SSR/SSG rendering, REST API integrations and Core Web Vitals performance work.",
-    summary:
-      "A production web presence for a cybersecurity and internet exposure management product, built with Next.js.",
-    challenge: [
-      "A security product needs a fast, credible website that works across browsers and devices.",
-      "Content had to be indexable by search engines while still integrating live API data.",
-    ],
-    solution: [
-      "Built a responsive Next.js interface with server-rendered and statically generated content.",
-      "Integrated REST APIs alongside cross-functional teams.",
-      "Optimised performance, accessibility and cross-browser compatibility for production releases.",
-    ],
-    features: ["Responsive product experience", "SSR and SSG implementation", "REST API integrations", "Cross-browser production QA"],
-    highlights: [
-      { value: "Live", label: "Production website" },
-      { value: "SSR + SSG", label: "Rendering strategy" },
-    ],
-    role: "Frontend engineering, rendering strategy, API integration, Core Web Vitals work and release support (internship at Aaizel Tech).",
-    tech: ["Next.js", "React", "TypeScript", "SSR", "SSG", "REST APIs"],
-    services: ["nextjs-development", "website-development", "seo-services"],
-    links: [{ label: "Live website", href: "https://cyber-shieldpro.com" }],
-  },
-  {
     slug: "vrumo-vehicle-care",
     name: "Vrumo Vehicle Care Platform",
+    previewImage: "/projects/vrumo-vehicle-care-hero.webp",
     category: "Full-stack product",
     status: "Multi-platform build",
     metaTitle: "Case Study: Vrumo Doorstep Vehicle Care Platform | Harshit Shukla",
@@ -172,38 +148,6 @@ export const caseStudies: CaseStudy[] = [
     links: [
       { label: "Live website", href: "https://vrumo-website.vercel.app" },
       { label: "GitHub", href: "https://github.com/harshitduttshukla/Vrumo_Website" },
-    ],
-  },
-  {
-    slug: "job-outreach-agent",
-    name: "Job Outreach Agent",
-    category: "AI application",
-    status: "Agentic workflow",
-    metaTitle: "Case Study: AI Job Outreach Agent with Claude & OpenRouter | Harshit Shukla",
-    metaDescription:
-      "An AI agent that parses resumes, researches leads, writes personalised emails and sends them via IMAP/SMTP — built with Next.js, Claude API and OpenRouter.",
-    summary:
-      "An AI-assisted workspace that turns resume context and lead research into structured, personalised outreach with tracking and follow-ups.",
-    challenge: [
-      "Personalised outreach is slow to do by hand and generic when automated badly.",
-      "Sending, inbox checks and follow-ups were split across different tools.",
-    ],
-    solution: [
-      "Designed an end-to-end workflow: resume parsing, lead discovery, email generation, delivery and follow-up.",
-      "Integrated LLMs through the Claude API and OpenRouter with structured prompt workflows.",
-      "Built IMAP/SMTP delivery and inbox checks plus an application CRM.",
-    ],
-    features: ["Resume parsing and lead discovery", "Personalised email generation", "IMAP/SMTP delivery and inbox checks", "Application CRM and follow-up workflows"],
-    highlights: [
-      { value: "End-to-end", label: "Parse → write → send → follow up" },
-      { value: "2", label: "LLM providers (Claude, OpenRouter)" },
-    ],
-    role: "Product architecture, Next.js interface and APIs, LLM integration, prompt workflows and email automation.",
-    tech: ["Next.js", "TypeScript", "Claude API", "OpenRouter", "IMAP", "SMTP"],
-    services: ["ai-app-development", "nextjs-development"],
-    links: [
-      { label: "Live application", href: "https://job-outreach-agent-self.vercel.app" },
-      { label: "GitHub", href: "https://github.com/harshitduttshukla/Job-Outreach-Agent" },
     ],
   },
   {
@@ -298,3 +242,25 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const getCaseStudy = (slug: string) => caseStudies.find((c) => c.slug === slug);
+
+const vrumoAi = {
+  name: "Vrumo AI",
+  category: "Real estate CRM",
+  summary: "Qualify WhatsApp enquiries, assign leads, and track sales follow-ups.",
+  previewImage: "/projects/vrumo-ai-hero.webp",
+  links: [{ label: "Live website", href: "https://www.vrumo.in/" }],
+};
+
+const rankFixAi = {
+  name: "RankFix AI",
+  category: "SEO tool",
+  summary: "Use Google Search Console data to find pages to improve and review suggested content drafts.",
+  previewImage: "/projects/rankfix-ai-hero.webp",
+  links: [{ label: "Live website", href: "https://rankfix.vrumo.in/" }],
+};
+
+export const liveProjects = [
+  ...caseStudies.filter((project) => project.links.some((link) => /Live (website|application)/i.test(link.label))),
+  vrumoAi,
+  rankFixAi,
+];

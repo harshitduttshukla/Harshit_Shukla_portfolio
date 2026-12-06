@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUp, BriefcaseBusiness, Code2, Mail } from "lucide-react";
+import { ArrowUp, BriefcaseBusiness, Mail } from "lucide-react";
 import { services } from "@/content/services";
 import { locations } from "@/content/locations";
 import { site } from "@/lib/site";
@@ -27,9 +27,6 @@ export function Footer() {
             {links.map((link) => <Link href={link.href} key={link.label}>{link.label}</Link>)}
           </nav>
           <div className="footer-socials" aria-label="Social links">
-            <a href="https://github.com/harshitduttshukla" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <Code2 size={18} />
-            </a>
             <a href="https://www.linkedin.com/in/harshitshukla2/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <BriefcaseBusiness size={18} />
             </a>

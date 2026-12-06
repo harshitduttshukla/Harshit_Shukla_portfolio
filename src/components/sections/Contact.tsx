@@ -2,7 +2,7 @@
 
 import { sendGAEvent } from "@next/third-parties/google";
 import { FormEvent, useState } from "react";
-import { ArrowDownRight, Mail, MessageCircle, Send } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Mail, MessageCircle, Send } from "lucide-react";
 
 type FormValues = {
   name: string;
@@ -141,6 +141,17 @@ export function Contact({ asPage = false }: { asPage?: boolean }) {
               <MessageCircle size={16} aria-hidden="true" /> WhatsApp Me
             </a>
           </div>
+          <nav className="contact-profile" aria-label="Connect">
+            <h2>Connect</h2>
+            <div>
+              <a className="text-link" href="https://github.com/harshitduttshukla" target="_blank" rel="noopener noreferrer">
+                GitHub <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <a className="text-link" href="/Harshit_Shukla_Resume.pdf" target="_blank" rel="noopener noreferrer">
+                Résumé (PDF) <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </nav>
           <div className="contact-notes">
             <div>
               <span>Best for</span>

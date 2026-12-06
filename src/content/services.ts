@@ -81,7 +81,7 @@ export const services: Service[] = [
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel", "Headless CMS", "REST APIs"],
     idealFor: ["Businesses leaving WordPress", "SaaS marketing sites", "Content sites that depend on organic traffic"],
-    caseStudies: ["cyber-shield-pro-website", "job-outreach-agent", "seo-content-intelligence"],
+    caseStudies: ["seo-content-intelligence"],
     faqs: [
       { q: "Will migrating from WordPress to Next.js hurt my SEO?", a: "Not if it's planned. I map every existing URL, keep slugs where possible, add 301 redirects where they change, and carry over titles, descriptions and structured data. After launch, I check indexing, redirects and traffic in Search Console. Rankings can fluctuate during a migration, so I cannot promise they will stay unchanged." },
       { q: "Can my team still edit content after the move?", a: "Yes. We can connect a headless CMS or a simple Markdown/MDX workflow, depending on how often you publish and who edits." },
@@ -168,7 +168,7 @@ export const services: Service[] = [
     h1: "AI app & LLM developer for features your users will actually use",
     intro: [
       "I build practical AI features into real products: chatbots grounded in your content, agentic workflows that call tools, document parsing, and content generation with human approval built in.",
-      "I've built a job outreach agent with resume parsing, lead research, personalised email generation and IMAP/SMTP delivery, and an AI SEO platform with a governed orchestrator using typed tools and approval gates. I work with Anthropic Claude, OpenAI, Google Gemini and OpenRouter.",
+      "I've built an AI SEO platform with a governed orchestrator using typed tools and approval gates. I work with Anthropic Claude, OpenAI, Google Gemini and OpenRouter.",
     ],
     problems: [
       "You want to add AI to your product but aren't sure which use case is worth it.",
@@ -185,7 +185,7 @@ export const services: Service[] = [
     ],
     stack: ["Anthropic Claude", "OpenAI", "Google Gemini", "OpenRouter", "Next.js", "FastAPI", "Python", "TypeScript", "PostgreSQL"],
     idealFor: ["SaaS products adding AI features", "Teams automating repetitive document work", "Founders building AI-first products"],
-    caseStudies: ["job-outreach-agent", "seo-content-intelligence"],
+    caseStudies: ["seo-content-intelligence"],
     faqs: [
       { q: "Which AI model should I use?", a: "It depends on the task, budget and data sensitivity. I often prototype with two providers through OpenRouter, compare quality and cost on your real examples, then commit to one." },
       { q: "Is my data safe when using LLM APIs?", a: "I send only the data a task needs, avoid logging sensitive content, and use providers' API terms that exclude training on your data where available. We'll review this together for your use case." },
@@ -220,7 +220,7 @@ export const services: Service[] = [
     ],
     stack: ["Google Search Console", "Google Analytics 4", "Lighthouse", "PageSpeed Insights", "Schema.org / JSON-LD", "Next.js", "WordPress"],
     idealFor: ["Business websites that should bring enquiries", "SaaS sites dependent on organic signups", "Sites recovering from a migration"],
-    caseStudies: ["seo-content-intelligence", "cyber-shield-pro-website"],
+    caseStudies: ["seo-content-intelligence"],
     faqs: [
       { q: "Can you guarantee a #1 ranking on Google?", a: "No — and no honest SEO can. Google's rankings depend on competition, algorithm updates and factors nobody controls. What I can do is remove technical barriers, improve relevance and track progress transparently in Search Console." },
       { q: "How long does SEO take to show results?", a: "Technical fixes can be picked up within weeks of re-crawling. Ranking growth from content and authority usually takes several months, depending on competition." },
@@ -256,7 +256,7 @@ export const services: Service[] = [
     ],
     stack: ["Next.js", "React", "Tailwind CSS", "Vercel", "Web3Forms", "Google Analytics 4", "Search Console"],
     idealFor: ["Service businesses and consultants", "Clinics, agencies and local firms", "Startups needing a credible first website"],
-    caseStudies: ["cyber-shield-pro-website", "vrumo-vehicle-care"],
+    caseStudies: ["vrumo-vehicle-care"],
     faqs: [
       { q: "How much does a business website cost?", a: "Simple starter websites begin from around ₹15,000 and business websites with SEO setup from around ₹30,000. International projects are quoted in USD, GBP or AED. Final price depends on pages and features." },
       { q: "Will I be able to edit the website myself?", a: "Yes. If you need to update content regularly, I'll set up an editing workflow that suits your team." },

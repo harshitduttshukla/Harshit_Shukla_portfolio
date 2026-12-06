@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { caseStudies } from "@/content/caseStudies";
-import { LinkCard } from "@/components/pages/PageParts";
+import { liveProjects } from "@/content/caseStudies";
+import { ProjectCard } from "@/components/sections/ProjectCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Projects() {
@@ -11,17 +11,11 @@ export function Projects() {
         <SectionHeading
           eyebrow="Selected work"
           title="Products and systems I’ve built"
-          description="A few representative projects across SaaS, web, AI and data systems. Each case study explains the problem, my role and what I built."
+          description="Live products and client projects. Open a case study for the work behind each one."
         />
-        <div className="card-grid">
-          {caseStudies.slice(0, 4).map((project) => (
-            <LinkCard
-              key={project.slug}
-              href={`/work/${project.slug}`}
-              title={project.name}
-              text={project.summary}
-              meta={project.category}
-            />
+        <div className="project-image-grid">
+          {liveProjects.map((project) => (
+            <ProjectCard key={project.name} project={project} />
           ))}
         </div>
         <Link href="/work" className="text-link" style={{ display: "inline-flex", marginTop: "2rem" }}>

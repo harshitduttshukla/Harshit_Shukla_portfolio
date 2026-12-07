@@ -18,7 +18,7 @@ export default function HirePage() {
       eyebrow="Hire remotely"
       title="Hire a remote developer, wherever you are"
       intro={[
-        "I work remotely with clients across India and around the world. Lucknow is my home base; the internet is my office.",
+        "I work remotely with clients across India and around the world. The internet is my office.",
         "Choose your region to see time-zone overlap, payment options and how we'd work together.",
       ]}
     >

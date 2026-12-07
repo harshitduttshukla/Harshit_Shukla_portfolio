@@ -9,9 +9,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { businessSchema, personSchema, websiteSchema } from "@/lib/seo";
 import { SITE_URL, site } from "@/lib/site";
 
-const title = "Harshit Shukla | Freelance Web Developer & SEO Specialist in India";
+const title = "Harshit Shukla | Freelance Website Developer in India & SEO Expert";
 const description =
-  "Harshit Shukla is a freelance web developer in Lucknow, India. Hire me for Next.js websites, SaaS and AI apps, technical SEO and WordPress migrations.";
+  "Harshit Shukla is a freelance web developer in India. Hire me for Next.js websites, SaaS and AI apps, technical SEO and WordPress migrations.";
 
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 const gaId = process.env.NEXT_PUBLIC_GA_ID;

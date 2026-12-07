@@ -12,8 +12,8 @@ import { faqSchema, type Faq } from "@/lib/seo";
 
 const homeFaqs: Faq[] = [
   {
-    q: "Do you work with clients outside Lucknow and India?",
-    a: "Yes. Lucknow is just my home base — I work remotely with clients across India and in the USA, UK, UAE, Europe and Australia, with overlap hours planned around your time zone.",
+    q: "Do you work with clients outside India?",
+    a: "Yes. I work remotely with clients across India and in the USA, UK, UAE, Europe and Australia, with overlap hours planned around your time zone.",
   },
   {
     q: "What services do you offer?",

@@ -22,7 +22,7 @@ export function Hero() {
         <div className="hero-copy">
           <div className="hero-kicker">
             <BorderBeam size="line" colorVariant="colorful" strength={1}>
-              <span className="hero-kicker-pill">Web Development | SEO | AI</span>
+              <span className="hero-kicker-pill">Web Development | DevOps | SEO | AI</span>
             </BorderBeam>
           </div>
           <h1>
@@ -31,7 +31,7 @@ export function Hero() {
             <span>Bring Customers</span>
           </h1>
           <p className="hero-desc">
-            I’m Harshit Shukla, a freelance web developer in Lucknow, India. I build business websites, SaaS products and AI apps, and provide SEO services, all
+            I’m Harshit Shukla, a freelance web developer in India. I build business websites, SaaS products and AI apps, and provide SEO services, all
             designed and launched for you. Fast, mobile-first and set up to rank on
             Google, with fixed quotes and a reply within one working day.
           </p>

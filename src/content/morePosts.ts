@@ -112,7 +112,7 @@ export const morePosts: Post[] = [
       {
         heading: "9. You're targeting keywords that are too competitive",
         paragraphs: [
-          "A new site will not rank for “web developer” on day one. Start with specific, local or long-tail searches such as “website developer for clinics in Lucknow”, then build authority over time with helpful content and real backlinks.",
+          "A new site will not rank for “web developer” on day one. Start with specific, local or long-tail searches such as “website developer for clinics in your city”, then build authority over time with helpful content and real backlinks.",
         ],
       },
       {
@@ -236,7 +236,7 @@ export const morePosts: Post[] = [
   {
     slug: "core-web-vitals-guide",
     title: "Core Web Vitals explained for business owners",
-    metaTitle: "Core Web Vitals Explained: LCP, INP & CLS | Harshit Shukla",
+    metaTitle: "Core Web Vitals Explained Simply: LCP, INP & CLS (2026)",
     description:
       "A plain-English guide to Google's Core Web Vitals (LCP, INP and CLS): good thresholds, how to test real-user data and practical fixes for slow or unstable pages.",
     published: d,
@@ -284,12 +284,12 @@ export const morePosts: Post[] = [
   {
     slug: "ai-chatbot-for-business-website",
     title: "Should you add an AI chatbot to your business website?",
-    metaTitle: "AI Chatbot for Business Website: Benefits, Costs & Setup",
+    metaTitle: "AI Chatbot for Business Website: Is It Worth It? (Costs 2026)",
     description:
-      "When an AI chatbot actually helps a business website, what it can and can't do, how it's built with your own data, and what to consider before adding one.",
+      "Is an AI chatbot for your business website worth it? Free vs custom chatbots, how to pick the best AI chatbot for your website, real examples and 2026 costs.",
     published: d,
     updated: d,
-    tags: ["AI", "Chatbots", "LLM apps"],
+    tags: ["AI", "Chatbots", "AI chatbot for website", "LLM apps"],
     intro:
       "AI chatbots have gone from gimmick to genuinely useful, but only when they're set up properly. A chatbot trained on your own services, prices and FAQs can answer visitors at 2 a.m. and hand warm leads to you in the morning.",
     sections: [
@@ -319,6 +319,44 @@ export const morePosts: Post[] = [
         heading: "Costs to plan for",
         paragraphs: [
           "There's a one-time build cost and a small ongoing cost for the AI model usage, which depends on how many conversations you have. For most small businesses, the running cost is modest compared with the time saved.",
+        ],
+      },
+      {
+        heading: "Free AI chatbot for website vs a custom chatbot",
+        paragraphs: [
+          "A free chatbot for your website (the free plans of Tidio, Crisp or similar widgets) is a good way to test demand. The limits show up fast: branding you can't remove, a cap on conversations, generic answers and little control over where leads go.",
+          "A custom AI chatbot for a business website is trained on your own services, prices and FAQs, matches your brand and sends leads straight to WhatsApp, email or your CRM. Start free if you're unsure, and move to custom once the chatbot is handling real enquiries.",
+        ],
+      },
+      {
+        heading: "How to choose the best AI chatbot for your business website",
+        paragraphs: [],
+        list: [
+          "It answers from your own content, not from general internet knowledge",
+          "It hands over to a human (WhatsApp, call or email) when it isn't sure",
+          "It captures name, phone and requirement before the visitor leaves",
+          "It loads without slowing the page down or hurting Core Web Vitals",
+          "You can see every conversation and improve the answers over time",
+        ],
+      },
+      {
+        heading: "Website with chatbot examples",
+        paragraphs: [
+          "A clinic website where the chatbot answers timing and fee questions and books appointments. A real-estate site where it asks budget and location, then shares matching listings. A service business where it explains packages and sends a qualified lead to WhatsApp. In each case the chatbot does one clear job well, which is what makes it worth having.",
+        ],
+      },
+      {
+        heading: "AI chatbot, AI assistant or AI agent: which does your website need?",
+        paragraphs: [
+          "An AI support chatbot answers questions and hands tricky ones to your team. The best AI assistant for a business website goes a step further: it remembers the conversation, collects details and books calls. Business AI agents for websites can also take actions, such as checking stock, creating a CRM entry or sending a quote, without a human in the loop.",
+          "Most small businesses should start with a support chatbot, then add assistant or agent features once they see which questions come up most.",
+        ],
+      },
+      {
+        heading: "AI chatbot builders vs a custom-built chatbot",
+        paragraphs: [
+          "The best AI chatbot builders for business (ChatBot.com, Zoho SalesIQ's Zobot, Tidio and similar) let you launch quickly with a monthly subscription. They suit standard use cases and teams that want a no-code dashboard.",
+          "A custom-built chatbot costs more upfront but has no per-seat fees, uses your own data and connects to any system you already use, from WhatsApp to a custom CRM. If a builder can do what you need, use it; if you keep hitting its limits, a custom build pays off.",
         ],
       },
     ],

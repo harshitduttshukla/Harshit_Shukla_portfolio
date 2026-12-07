@@ -29,7 +29,7 @@ const skillGroups = [
     icon: Cloud,
     color: "green",
     title: "Cloud & DevOps",
-    skills: ["Docker", "Docker Compose", "AWS EC2", "AWS RDS", "CI/CD", "Vercel"],
+    skills: ["Docker", "Docker Compose", "AWS EC2", "AWS RDS", "AWS S3 & CloudFront", "Nginx", "Let's Encrypt SSL", "PM2 & systemd", "GitHub Actions", "Linux & Bash", "DNS & Domains", "Rate limiting & DDoS hardening", "Vercel"],
   },
   {
     icon: Braces,

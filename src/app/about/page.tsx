@@ -23,7 +23,7 @@ const credentials = [
   { title: "B.Tech Computer Science", issuer: "Lovely Professional University", date: "2022–2026" },
 ];
 
-const stack = ["React", "Next.js", "TypeScript", "Node.js", "Express", "FastAPI", "Python", "PostgreSQL", "MongoDB", "Docker", "AWS", "Claude / OpenAI / Gemini", "Technical SEO", "GA4 & Search Console"];
+const stack = ["React", "Next.js", "TypeScript", "Node.js", "Express", "FastAPI", "Python", "PostgreSQL", "MongoDB", "Docker", "AWS (EC2, RDS, S3)", "Nginx", "Linux & Bash", "GitHub Actions", "Claude / OpenAI / Gemini", "Technical SEO", "GA4 & Search Console"];
 
 export default function AboutPage() {
   return (
@@ -33,7 +33,7 @@ export default function AboutPage() {
       title="I build web products — and make sure people can find them"
       intro={[
         "I'm Harshit Shukla, a freelance full-stack developer, AI engineer and SEO specialist. I build web applications, SaaS products, backends and AI features end to end, and I make sure they're fast, crawlable and structured to rank.",
-        "I work remotely with clients across India and worldwide. My home base is Lucknow, India.",
+        "I work remotely with clients across India and worldwide.",
       ]}
       schema={[{ "@type": "AboutPage", url: absoluteUrl("/about"), name: "About Harshit Shukla", mainEntity: { "@id": PERSON_ID } }]}
     >

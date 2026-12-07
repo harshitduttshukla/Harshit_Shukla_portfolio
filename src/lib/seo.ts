@@ -59,12 +59,9 @@ export const businessSchema: Schema = {
   founder: { "@id": PERSON_ID },
   address: {
     "@type": "PostalAddress",
-    addressLocality: site.city,
-    addressRegion: site.region,
     addressCountry: site.country,
   },
   areaServed: [
-    { "@type": "City", name: "Lucknow" },
     { "@type": "Country", name: "India" },
     "Worldwide (remote)",
   ],
@@ -82,8 +79,6 @@ export const personSchema: Schema = {
   worksFor: { "@id": BUSINESS_ID },
   address: {
     "@type": "PostalAddress",
-    addressLocality: site.city,
-    addressRegion: site.region,
     addressCountry: site.country,
   },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Lovely Professional University" },

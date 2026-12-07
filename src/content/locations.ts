@@ -50,9 +50,9 @@ export const locations: Location[] = [
       { title: "Launch & support", text: "Go-live, handover and optional monthly support." },
     ],
     faqs: [
-      { q: "Do you only work with clients in Lucknow?", a: "No. Lucknow is my home base, but I work remotely with clients all over India." },
+      { q: "Do you only work with clients in one city?", a: "No. I work remotely with clients all over India." },
       { q: "Can you provide a GST invoice?", a: "Please mention it during scoping and we'll agree the invoicing details before the project starts." },
-      { q: "Can we meet in person?", a: "Most work is remote, which keeps costs down. For clients in or near Lucknow, an in-person meeting can be arranged." },
+      { q: "Can we meet in person?", a: "Most work is remote, which keeps costs down. Kick-off and review sessions happen over video calls." },
     ],
     areaServed: [{ type: "Country", name: "India" }],
   },
@@ -179,49 +179,6 @@ export const locations: Location[] = [
       { q: "Can we pay in AED?", a: "Yes, projects for UAE clients are quoted in AED." },
     ],
     areaServed: [{ type: "Country", name: "United Arab Emirates" }],
-  },
-  {
-    slug: "web-developer-lucknow",
-    region: "Lucknow",
-    metaTitle: "Web Developer in Lucknow — Websites, Apps & SEO | Harshit Shukla",
-    metaDescription:
-      "Freelance web developer based in Lucknow, Uttar Pradesh. Business websites, web apps and local SEO for Lucknow businesses — with in-person meetings available.",
-    h1: "Web developer in Lucknow for websites, apps and local SEO",
-    intro: [
-      "Lucknow is my home base. While most of my clients are remote — across India and abroad — local businesses in Lucknow and Uttar Pradesh can also meet me in person to plan their website or app.",
-      "I build fast business websites, booking and management systems, and help Lucknow businesses show up in Google Maps and local searches through local SEO and Google Business Profile optimisation.",
-    ],
-    timeZone: {
-      heading: "Local and available",
-      text: "Same city, same hours. We can meet in person for kick-off and review sessions, and handle everything else over WhatsApp or calls.",
-      overlap: "In-person meetings available in Lucknow",
-    },
-    payment: {
-      heading: "INR pricing",
-      text: "Clear INR quotes with milestone-based payments.",
-      methods: ["UPI", "Bank transfer", "Razorpay payment link"],
-    },
-    reasons: [
-      { title: "Meet face to face", text: "Plan your project in person, then let the build run remotely." },
-      { title: "Local SEO focus", text: "Google Business Profile, local landing pages and consistent NAP details to rank in Lucknow searches." },
-      { title: "National-standard quality", text: "The same production standards I deliver for clients across India and abroad." },
-      { title: "Long-term support", text: "A local developer you can call when something needs changing." },
-    ],
-    steps: [
-      { title: "Meet or call", text: "In person in Lucknow, or over a call." },
-      { title: "Quote", text: "Fixed INR price and milestones." },
-      { title: "Build", text: "Regular previews and feedback rounds." },
-      { title: "Launch & local SEO", text: "Go-live plus Google Business Profile setup." },
-    ],
-    faqs: [
-      { q: "Do you only work with Lucknow businesses?", a: "No — most of my clients are remote across India and internationally. Lucknow clients simply get the option of meeting in person." },
-      { q: "Can you help my business appear on Google Maps?", a: "Yes. I can set up or optimise your Google Business Profile, add local business schema to your site and advise on collecting genuine reviews." },
-      { q: "Which areas of Lucknow do you cover?", a: "All of Lucknow — Gomti Nagar, Hazratganj, Aliganj, Indira Nagar and beyond — plus nearby cities in Uttar Pradesh remotely." },
-    ],
-    areaServed: [
-      { type: "City", name: "Lucknow" },
-      { type: "State", name: "Uttar Pradesh" },
-    ],
   },
   {
     slug: "remote-developer-for-australia",

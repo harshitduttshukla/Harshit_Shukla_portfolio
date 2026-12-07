@@ -48,7 +48,7 @@ export function Footer() {
             <p>Hire remotely</p>
             <ul>
               {locations.map((l) => (
-                <li key={l.slug}><Link href={`/hire/${l.slug}`}>{l.region === "Lucknow" ? "Web developer in Lucknow" : `Developer for ${l.region}`}</Link></li>
+                <li key={l.slug}><Link href={`/hire/${l.slug}`}>{`Developer for ${l.region}`}</Link></li>
               ))}
             </ul>
           </nav>

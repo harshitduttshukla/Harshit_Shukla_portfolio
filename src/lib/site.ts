@@ -13,8 +13,6 @@ export const site = {
   email: "harshitshukla6388@gmail.com",
   phone: "+91-6388293612",
   whatsapp: `https://wa.me/916388293612?text=${whatsappText}`,
-  city: "Lucknow",
-  region: "Uttar Pradesh",
   country: "IN",
   ogImage: "/og-image.png",
   twitter: "@Harshitshukla63",

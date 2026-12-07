@@ -22,9 +22,9 @@ export const services: Service[] = [
     slug: "full-stack-development",
     name: "Full-Stack Development",
     short: "One developer for the interface, the API and the database — built, shipped and handed over properly.",
-    metaTitle: "Hire a Freelance Full-Stack Developer (Remote, Worldwide) | Harshit Shukla",
+    metaTitle: "Hire a Web Developer in India — Remote Full-Stack Developer",
     metaDescription:
-      "Hire a freelance full-stack developer for React, Next.js, Node.js, FastAPI and PostgreSQL projects. Remote work with clients in India, USA, UK, UAE and Europe.",
+      "Hire a remote web developer from India for React, Next.js, Node.js and PostgreSQL projects. Fixed quotes, reply within one working day. Clients in India, USA, UK and UAE.",
     h1: "Hire a freelance full-stack developer who owns the whole build",
     intro: [
       "I'm Harshit Shukla, a freelance full-stack developer. I design and build web applications end to end: the React or Next.js interface, the Node.js or FastAPI backend, the PostgreSQL data model, and the deployment that keeps it running.",
@@ -163,9 +163,9 @@ export const services: Service[] = [
     slug: "ai-app-development",
     name: "AI App Development",
     short: "LLM-powered chatbots, agents and document workflows using Claude, OpenAI, Gemini and OpenRouter.",
-    metaTitle: "AI App & LLM Developer for Hire — Chatbots, Agents, Automation | Harshit Shukla",
+    metaTitle: "Hire ChatGPT & LLM App Developers — AI Chatbots and Agents",
     metaDescription:
-      "Freelance AI and LLM app developer. Chatbots, AI agents, document processing and automation with Claude, OpenAI, Gemini and OpenRouter. Remote, worldwide.",
+      "Hire a ChatGPT and LLM app developer for chatbots, AI agents and document automation built on OpenAI, Claude and Gemini. AI features from ₹50,000. Free quote in 24 hours.",
     h1: "AI app & LLM developer for features your users will actually use",
     intro: [
       "I build practical AI features into real products: chatbots grounded in your content, agentic workflows that call tools, document parsing, and content generation with human approval built in.",
@@ -267,29 +267,33 @@ export const services: Service[] = [
   {
     slug: "deployment-devops",
     name: "Deployment & DevOps",
-    short: "Docker, AWS EC2/RDS, CI/CD pipelines, domains and SSL — so your app ships reliably.",
-    metaTitle: "Deployment & DevOps — Docker, AWS, CI/CD Setup | Harshit Shukla",
+    short: "Docker, AWS EC2/RDS, Nginx, Linux servers, CI/CD, DNS and SSL — so your app ships reliably and stays up.",
+    metaTitle: "Hire a DevOps Engineer — Docker, AWS, Nginx & CI/CD Setup",
     metaDescription:
-      "Freelance deployment and DevOps help: Docker, AWS EC2 and RDS, GitHub Actions CI/CD, domains and SSL. Get your app to production reliably. Remote, worldwide.",
+      "Freelance DevOps engineer for Docker, AWS EC2 and RDS, Nginx, Linux servers, SSL, DNS and GitHub Actions CI/CD. I run a live multi-country SaaS on AWS. Remote, worldwide.",
     h1: "Deployment & DevOps that gets your app to production — and keeps it there",
     intro: [
       "Code on a laptop isn't a product. I set up production environments with Docker, AWS EC2 and RDS, CI/CD pipelines on GitHub Actions, and the domain, DNS and SSL details that are easy to get wrong.",
-      "In production work I've scaled a backend on AWS EC2 with PostgreSQL on RDS, and automated environment provisioning with GitHub Actions to cut setup to around five minutes.",
+      "As the sole engineer at Pajasa, I run a multi-tenant SaaS serving clients in 4 countries on AWS EC2 and RDS PostgreSQL: Ubuntu servers behind an Nginx reverse proxy with Let's Encrypt SSL, PM2 and systemd keeping Node.js services up, and rate limiting that protects the API from DoS traffic. I've also containerised full stacks with Docker Compose (Next.js, Express API, PostgreSQL, Redis and BullMQ workers as separate services) and owned production builds and deployments for a startup that grew to 500+ users.",
     ],
     problems: [
       "Deployments are manual, scary and occasionally break production.",
       "New developers take days to get the project running locally.",
       "You're not sure your database is backed up.",
       "Your domain, email or SSL setup is a mess.",
+      "Your Node.js app goes down and nobody notices until a customer complains.",
+      "Bots or traffic spikes slow down or crash your API.",
     ],
     deliverables: [
       { title: "Containerisation", text: "Dockerfiles and Docker Compose for consistent local and production environments." },
       { title: "Cloud setup", text: "AWS EC2, RDS PostgreSQL, security groups and environment configuration." },
       { title: "CI/CD pipelines", text: "GitHub Actions for tests, builds and automatic deployments." },
-      { title: "Domain, DNS & SSL", text: "Domains, DNS records, HTTPS and redirects configured correctly." },
+      { title: "Linux servers & Nginx", text: "Ubuntu servers behind an Nginx reverse proxy, with PM2 or systemd auto-restarting services on failure." },
+      { title: "Domain, DNS & SSL", text: "Domains, DNS records, Let's Encrypt HTTPS and redirects configured correctly." },
+      { title: "Security hardening", text: "Rate limiting, request filtering and DoS/DDoS protection at the API layer." },
       { title: "Runbook", text: "Written notes on how to deploy, roll back and restore — so it isn't all in my head." },
     ],
-    stack: ["Docker", "Docker Compose", "AWS EC2", "AWS RDS", "GitHub Actions", "Vercel", "Nginx", "PostgreSQL"],
+    stack: ["Docker", "Docker Compose", "AWS EC2", "AWS RDS", "AWS S3", "CloudFront", "Nginx", "Let's Encrypt", "PM2", "systemd", "Linux (Ubuntu)", "Bash", "GitHub Actions", "Vercel", "PostgreSQL", "Redis"],
     idealFor: ["Teams shipping manually", "Apps moving from shared hosting to the cloud", "Projects onboarding new developers"],
     caseStudies: ["obd-smart-dashboard", "apartment-booking-system"],
     faqs: [

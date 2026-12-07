@@ -1,11 +1,11 @@
 # Harshit Shukla: Freelance Web Developer, AI Engineer & SEO Specialist
 
-> Harshit Shukla is a freelance full-stack developer based in Lucknow, India, working remotely with businesses in India, the USA, UK, UAE, Canada, Australia and Europe. He builds business websites, Next.js web apps, SaaS MVPs, AI/LLM applications and backend APIs, and provides technical SEO services. Websites start at ₹30,000 in India; international projects are quoted in USD, GBP, AED, AUD or CAD.
+> Harshit Shukla is a freelance full-stack developer based in India, working remotely with businesses in India, the USA, UK, UAE, Canada, Australia and Europe. He builds business websites, Next.js web apps, SaaS MVPs, AI/LLM applications and backend APIs, and provides technical SEO services. Websites start at ₹30,000 in India; international projects are quoted in USD, GBP, AED, AUD or CAD.
 
 ## Key facts
 - Name: Harshit Shukla
 - Role: Freelance Full-Stack Developer, AI Engineer & SEO Specialist
-- Location: Lucknow, Uttar Pradesh, India (works remotely worldwide)
+- Location: India (works remotely worldwide)
 - Phone / WhatsApp: +91-6388293612
 - Email: harshitshukla6388@gmail.com
 - Stack: Next.js, React, TypeScript, Node.js, FastAPI, PostgreSQL, AWS, Docker, OpenAI/Claude/Gemini APIs
@@ -35,7 +35,6 @@
 - [USA](https://harshitshukla.dev/hire/remote-developer-for-usa): Hire a remote full-stack, Next.js and AI developer from India for US startups. Overlap with EST/PST mornings, USD pricing, async-first communication.
 - [UK](https://harshitshukla.dev/hire/remote-developer-for-uk): Remote full-stack and Next.js developer for UK businesses and agencies. Strong GMT/BST overlap, GBP pricing, GDPR-aware builds and technical SEO.
 - [UAE](https://harshitshukla.dev/hire/remote-developer-for-uae): Remote web, app and SEO developer for businesses in Dubai, Abu Dhabi and the UAE. Near-identical time zone to India, AED pricing, WhatsApp-first communication.
-- [Lucknow](https://harshitshukla.dev/hire/web-developer-lucknow): Freelance web developer based in Lucknow, Uttar Pradesh. Business websites, web apps and local SEO for Lucknow businesses — with in-person meetings available.
 - [Australia](https://harshitshukla.dev/hire/remote-developer-for-australia): Hire a remote freelance web developer for Australian businesses: websites, web apps, SaaS MVPs and SEO, with working-hour overlap for Sydney, Melbourne, Brisbane and Perth.
 - [Canada](https://harshitshukla.dev/hire/remote-developer-for-canada): Remote freelance web developer for Canadian startups and businesses in Toronto, Vancouver, Montreal and beyond: websites, web apps, SaaS MVPs, AI apps and SEO.
 

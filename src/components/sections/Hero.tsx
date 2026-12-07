@@ -1,3 +1,5 @@
+import { formatInr, startingPrices } from "@/lib/pricing";
+import { BorderBeam } from "@/components/ui/BorderBeam";
 import Link from "next/link";
 import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import { Services } from "@/components/sections/Services";
@@ -19,7 +21,9 @@ export function Hero() {
       <div className="section-container hero-layout">
         <div className="hero-copy">
           <div className="hero-kicker">
-            <span>Web Development · SEO · AI</span>
+            <BorderBeam size="line" colorVariant="colorful" strength={1}>
+              <span className="hero-kicker-pill">Web Development | SEO | AI</span>
+            </BorderBeam>
           </div>
           <h1>
             <span>Websites &amp; Web Apps</span>
@@ -32,9 +36,11 @@ export function Hero() {
             Google, with fixed quotes and a reply within one working day.
           </p>
           <div className="hero-actions">
-            <a href={`tel:${site.phone.replace(/-/g, "")}`} className="btn btn-primary">
-              <Phone size={17} aria-hidden="true" /> Call {site.phone.replace("+91-", "+91 ")}
-            </a>
+            <BorderBeam size="line" colorVariant="colorful" strength={1}>
+              <a href={`tel:${site.phone.replace(/-/g, "")}`} className="btn btn-primary">
+                <Phone size={17} aria-hidden="true" /> Call {site.phone.replace("+91-", "+91 ")}
+              </a>
+            </BorderBeam>
             <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
               <MessageCircle size={17} aria-hidden="true" /> WhatsApp
             </a>
@@ -46,7 +52,7 @@ export function Hero() {
             <span className="status-dot" aria-hidden="true" />
             <span>Taking new projects</span>
             <span className="availability-separator" aria-hidden="true">/</span>
-            <span>Websites from ₹15,000</span>
+            <span>Websites from {formatInr(startingPrices.starterWebsite)}</span>
           </div>
         </div>
       </div>

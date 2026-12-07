@@ -1,3 +1,4 @@
+import { formatInr, startingPrices } from "@/lib/pricing";
 import type { Faq } from "@/lib/seo";
 
 export type Service = {
@@ -258,7 +259,7 @@ export const services: Service[] = [
     idealFor: ["Service businesses and consultants", "Clinics, agencies and local firms", "Startups needing a credible first website"],
     caseStudies: ["vrumo-vehicle-care"],
     faqs: [
-      { q: "How much does a business website cost?", a: "Simple starter websites begin from around ₹15,000 and business websites with SEO setup from around ₹30,000. International projects are quoted in USD, GBP or AED. Final price depends on pages and features." },
+      { q: "How much does a business website cost?", a: `Starter websites start at ${formatInr(startingPrices.starterWebsite)} and business websites with SEO setup at ${formatInr(startingPrices.businessWebsite)}. International projects are quoted in USD, GBP or AED. Final price depends on pages and features.` },
       { q: "Will I be able to edit the website myself?", a: "Yes. If you need to update content regularly, I'll set up an editing workflow that suits your team." },
       { q: "Do you provide hosting and a domain?", a: "I'll help you buy the domain in your own name and set up hosting (often Vercel), so you keep full control." },
     ],

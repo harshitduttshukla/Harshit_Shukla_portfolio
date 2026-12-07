@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 
 const telHref = `tel:${site.phone.replace(/-/g, "")}`;
 const phoneLabel = site.phone.replace("+91-", "+91 ");
+import { BorderBeam } from "border-beam";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -70,10 +71,12 @@ export function Navbar() {
           </ul>
           <div className="nav-actions">
             <ThemeToggle />
-            <a href={telHref} className="nav-cta nav-call" aria-label={`Call ${phoneLabel}`}>
-              <Phone size={15} aria-hidden="true" />
-              <span>{phoneLabel}</span>
-            </a>
+            <BorderBeam size="line" colorVariant="colorful" strength={1}>
+              <a href={telHref} className="nav-cta nav-call" aria-label={`Call ${phoneLabel}`}>
+                <Phone size={15} aria-hidden="true" />
+                <span>{phoneLabel}</span>
+              </a>
+            </BorderBeam>
           </div>
         </div>
         <div className="nav-actions menu-actions">

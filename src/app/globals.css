@@ -530,8 +530,17 @@ section[id] {
   text-transform: uppercase;
 }
 
-.hero-kicker > span:first-child {
+.hero-kicker > span:first-child,
+.hero-kicker-pill {
   color: var(--amber);
+}
+
+.hero-kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1.6rem;
+  border: 1px solid var(--line, rgba(127, 127, 127, 0.25));
+  border-radius: 999px;
 }
 
 .hero h1 {

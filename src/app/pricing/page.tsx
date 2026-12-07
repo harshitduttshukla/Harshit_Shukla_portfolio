@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell, Section } from "@/components/pages/PageParts";
 import { BUSINESS_ID, pageMetadata, type Faq } from "@/lib/seo";
+import { formatInr, startingPrices } from "@/lib/pricing";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -11,15 +12,14 @@ export const metadata: Metadata = pageMetadata({
   path: "/pricing",
 });
 
-// NOTE: All prices below are PLACEHOLDER starting points — review and update before relying on them.
 const packages = [
-  { name: "Starter Website", price: "₹15,000", unit: "", forWho: "Small businesses and professionals who need a credible online presence.", items: ["Up to 5 pages", "Mobile-friendly design", "Contact form & WhatsApp button", "Basic on-page SEO"], service: "website-development", amount: 15000 },
-  { name: "Business Website + SEO", price: "₹30,000", unit: "", forWho: "Service businesses that want the website to bring in enquiries.", items: ["Service and location pages", "Technical SEO & schema", "GA4 & Search Console setup", "Speed optimisation"], service: "website-development", amount: 30000 },
-  { name: "Web App / MVP", price: "₹75,000", unit: "", forWho: "Startups and businesses that need logins, dashboards or workflows.", items: ["Authentication & roles", "Custom backend & database", "Admin dashboard", "Deployment"], service: "full-stack-development", amount: 75000 },
-  { name: "SaaS Product", price: "₹1,50,000", unit: "", forWho: "Founders building a multi-tenant subscription product.", items: ["Multi-tenant architecture", "Subscription-ready billing", "Role-based dashboards", "Cloud deployment & CI/CD"], service: "saas-development", amount: 150000 },
-  { name: "AI Feature", price: "₹40,000", unit: "", forWho: "Products adding a chatbot, agent or document workflow.", items: ["Use-case scoping", "LLM integration (Claude, OpenAI, Gemini)", "Human-approval steps", "Cost & quality controls"], service: "ai-app-development", amount: 40000 },
-  { name: "SEO Audit + Fixes", price: "₹10,000", unit: "", forWho: "Existing websites that aren't ranking or indexing properly.", items: ["Technical SEO audit", "Priority fixes implemented", "Metadata & schema", "Action plan"], service: "seo-services", amount: 10000 },
-  { name: "Monthly SEO", price: "₹12,000", unit: "/month", forWho: "Businesses investing in steady organic growth.", items: ["Technical monitoring", "On-page improvements", "Content recommendations", "Monthly GSC/GA4 report"], service: "seo-services", amount: 12000 },
+  { name: "Starter Website", unit: "", forWho: "Small businesses and professionals who need a credible online presence.", items: ["Up to 5 pages", "Mobile-friendly design", "Contact form & WhatsApp button", "Basic on-page SEO"], service: "website-development", amount: startingPrices.starterWebsite },
+  { name: "Business Website + SEO", unit: "", forWho: "Service businesses that want the website to bring in enquiries.", items: ["Service and location pages", "Technical SEO & schema", "GA4 & Search Console setup", "Speed optimisation"], service: "website-development", amount: startingPrices.businessWebsite },
+  { name: "Web App / MVP", unit: "", forWho: "Startups and businesses that need logins, dashboards or workflows.", items: ["Authentication & roles", "Custom backend & database", "Admin dashboard", "Deployment"], service: "full-stack-development", amount: startingPrices.webApp },
+  { name: "SaaS Product", unit: "", forWho: "Founders building a multi-tenant subscription product.", items: ["Multi-tenant architecture", "Subscription-ready billing", "Role-based dashboards", "Cloud deployment & CI/CD"], service: "saas-development", amount: startingPrices.saas },
+  { name: "AI Feature", unit: "", forWho: "Products adding a chatbot, agent or document workflow.", items: ["Use-case scoping", "LLM integration (Claude, OpenAI, Gemini)", "Human-approval steps", "Cost & quality controls"], service: "ai-app-development", amount: startingPrices.aiFeature },
+  { name: "SEO Audit + Fixes", unit: "", forWho: "Existing websites that aren't ranking or indexing properly.", items: ["Technical SEO audit", "Priority fixes implemented", "Metadata & schema", "Action plan"], service: "seo-services", amount: startingPrices.seoAudit },
+  { name: "Monthly SEO", unit: "/month", forWho: "Businesses investing in steady organic growth.", items: ["Technical monitoring", "On-page improvements", "Content recommendations", "Monthly GSC/GA4 report"], service: "seo-services", amount: startingPrices.monthlySeo },
 ];
 
 const faqs: Faq[] = [
@@ -62,7 +62,7 @@ export default function PricingPage() {
               <h3>{p.name}</h3>
               <div className="price">
                 <small>from </small>
-                {p.price}
+                {formatInr(p.amount)}
                 {p.unit ? <small>{p.unit}</small> : null}
               </div>
               <p>{p.forWho}</p>

@@ -1,3 +1,4 @@
+import { formatInr, startingPrices } from "@/lib/pricing";
 import type { Post } from "./posts";
 
 const d = "2026-11-22";
@@ -463,7 +464,7 @@ export const morePosts: Post[] = [
       {
         heading: "Typical budget ranges",
         paragraphs: [
-          "With a freelance developer, focused web apps and MVPs typically start from around ₹75,000 in India, and grow with roles, integrations and AI. International projects are quoted in USD, GBP or AED. A short scoping call turns your idea into a fixed quote.",
+          `My web apps and MVPs start at ${formatInr(startingPrices.webApp)}. More user roles, integrations, or AI features can increase the cost. I quote international projects in USD, GBP or AED and provide a fixed quote after a short call.`,
         ],
       },
       {

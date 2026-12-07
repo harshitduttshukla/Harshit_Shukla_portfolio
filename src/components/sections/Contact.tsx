@@ -36,11 +36,11 @@ const projectTypes = [
 ];
 
 const budgets = [
-  "Under ₹25K",
-  "₹25K–₹50K",
+  "Under ₹50K",
   "₹50K–₹1L",
   "₹1L–₹2L",
-  "₹2L+",
+  "₹2L–₹4L",
+  "₹4L+",
   "Let's Discuss",
 ];
 

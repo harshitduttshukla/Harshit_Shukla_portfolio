@@ -1,3 +1,4 @@
+import { formatInr, startingPrices } from "@/lib/pricing";
 import { morePosts } from "./morePosts";
 
 export type PostSection = { heading: string; paragraphs: string[]; list?: string[] };
@@ -42,8 +43,8 @@ const basePosts: Post[] = [
       {
         heading: "Typical ranges by type of website",
         paragraphs: [
-          "These are realistic starting points for freelance work, not agency rates. A simple starter website for a small business often begins around ₹15,000. A business website with proper service pages and SEO setup commonly starts around ₹30,000.",
-          "Once you need logins, dashboards or payments, you're building a web application, and budgets typically start around ₹75,000. SaaS products with multiple user roles and subscriptions are a bigger investment again.",
+          `My starter websites begin at ${formatInr(startingPrices.starterWebsite)}. A business website with service pages and SEO setup starts at ${formatInr(startingPrices.businessWebsite)}.`,
+          `Projects with logins, dashboards or payments typically need a web application. My web apps start at ${formatInr(startingPrices.webApp)}, and SaaS products with multiple user roles and subscriptions start at ${formatInr(startingPrices.saas)}.`,
         ],
       },
       {

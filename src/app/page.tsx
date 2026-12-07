@@ -1,3 +1,4 @@
+import { formatInr, startingPrices } from "@/lib/pricing";
 import { Hero } from "@/components/sections/Hero";
 import { Skills } from "@/components/sections/Skills";
 import { Projects } from "@/components/sections/Projects";
@@ -20,7 +21,7 @@ const homeFaqs: Faq[] = [
   },
   {
     q: "How much does a project cost?",
-    a: "Starter websites begin from around ₹15,000, business websites with SEO from ₹30,000, and web apps or MVPs from ₹75,000. International projects are quoted in USD, GBP or AED. You get a fixed quote after a short call.",
+    a: `Starter websites start at ${formatInr(startingPrices.starterWebsite)}, business websites with SEO at ${formatInr(startingPrices.businessWebsite)}, and web apps or MVPs at ${formatInr(startingPrices.webApp)}. International projects are quoted in USD, GBP or AED. You get a fixed quote after a short call.`,
   },
   {
     q: "Can you help my website rank on Google?",

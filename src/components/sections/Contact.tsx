@@ -1,8 +1,9 @@
 "use client";
 
 import { sendGAEvent } from "@next/third-parties/google";
-import { FormEvent, useState } from "react";
+import { FormEvent, useLayoutEffect, useRef, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Mail, MessageCircle, Send } from "lucide-react";
+import { generate } from "@/lib/ui-generation.js";
 
 type FormValues = {
   name: string;
@@ -60,9 +61,56 @@ const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 
 export function Contact({ asPage = false }: { asPage?: boolean }) {
   const Heading = asPage ? "h1" : "h2";
+  const formRef = useRef<HTMLFormElement | null>(null);
   const [values, setValues] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+
+  useLayoutEffect(() => {
+    const el = formRef.current as (HTMLFormElement & { __tGenOpacity?: string }) | null;
+    if (!el) return;
+
+    let cancelled = false;
+    let run: { cancel: () => void } | null = null;
+    let io: IntersectionObserver | null = null;
+
+    el.__tGenOpacity = "";
+    el.style.opacity = "0";
+
+    const start = async () => {
+      try {
+        await document.fonts.ready;
+      } catch {}
+      if (cancelled) return;
+      run = generate(el, {
+        variant: "ui",
+        mode: "skeleton",
+        duration: 1600,
+      });
+    };
+
+    if ("IntersectionObserver" in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            io?.disconnect();
+            void start();
+          }
+        },
+        { threshold: 0.15 }
+      );
+      io.observe(el);
+    } else {
+      void start();
+    }
+
+    return () => {
+      cancelled = true;
+      io?.disconnect();
+      run?.cancel();
+      el.style.opacity = "";
+    };
+  }, []);
 
   const updateField = (field: keyof FormValues, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
@@ -164,7 +212,7 @@ export function Contact({ asPage = false }: { asPage?: boolean }) {
           </div>
         </div>
 
-        <form id="project-enquiry" className="enquiry-form" onSubmit={handleSubmit} noValidate>
+        <form ref={formRef} id="project-enquiry" className="enquiry-form" onSubmit={handleSubmit} noValidate>
           <div className="form-heading">
             <div>
               <span>Project enquiry</span>

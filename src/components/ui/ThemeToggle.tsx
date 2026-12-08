@@ -21,7 +21,7 @@ export function ThemeToggle() {
     document.documentElement.dataset.theme = next;
     try {
       localStorage.setItem("theme", next);
-    } catch {}
+    } catch { }
     setTheme(next);
   };
 

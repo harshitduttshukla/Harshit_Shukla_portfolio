@@ -1,5 +1,7 @@
 import "./globals.css";
 import "./pages.css";
+import "@/lib/ui-generation.css";
+import "@/lib/text-image-generation.css";
 import type { Metadata } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { LinkClickTracker } from "@/components/analytics/LinkClickTracker";

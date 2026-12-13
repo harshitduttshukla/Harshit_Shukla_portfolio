@@ -25,7 +25,7 @@ export default function HirePage() {
       <Section title="Regions I work with" label="Regions">
         <div className="card-grid">
           {locations.map((l) => (
-            <LinkCard key={l.slug} href={`/hire/${l.slug}`} title={l.h1} text={l.timeZone.overlap} meta={l.region} />
+            <LinkCard key={l.slug} href={`/hire/${l.slug}`} title={l.h1} text={l.timeZone.overlap} meta={l.region} cta={`Hiring details for ${l.region}`} />
           ))}
         </div>
         <p style={{ marginTop: "1.5rem" }}>

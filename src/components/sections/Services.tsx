@@ -2,6 +2,7 @@ import { ArrowRight, ChevronDown, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { sentenceCase } from "@/lib/utils";
 
 const services = [
   {
@@ -135,8 +136,8 @@ function ServiceRow({ service }: { service: Service }) {
             <li key={capability}>{capability}</li>
           ))}
         </ul>
-        <Link href={`/services/${service.slug}`} className="text-link" aria-label={`View ${service.title} service`}>
-          View service <ArrowRight size={15} aria-hidden="true" />
+        <Link href={`/services/${service.slug}`} className="text-link">
+          Explore {sentenceCase(service.title)} <ArrowRight size={15} aria-hidden="true" />
         </Link>
       </div>
     </details>

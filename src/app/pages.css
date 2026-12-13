@@ -280,6 +280,39 @@
 .prose-article p + p { margin-top: 1rem; }
 .prose-article ul { margin: 1rem 0 0 1.25rem; }
 .prose-article li + li { margin-top: 0.4rem; }
+.prose-article ul + p,
+.prose-article pre + p { margin-top: 1rem; }
+
+/* Contextual links inside content copy — same underline treatment as .text-link */
+.inline-link {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-color: var(--amber-line);
+  text-underline-offset: 4px;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+.inline-link:hover { color: var(--amber); text-decoration-color: var(--amber); }
+
+.prose-article code {
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-hover);
+  color: var(--text);
+  font-size: 0.88em;
+}
+.prose-article pre {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-hover);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+.prose-article pre code { padding: 0; border: 0; background: none; font-size: inherit; }
 
 .post-meta {
   display: flex;
@@ -335,3 +368,13 @@
 
 .form-status.error { color: var(--error); }
 .contact-page .contact-section { padding-top: clamp(7.5rem, 12vw, 9.5rem); }
+
+/* Multi-paragraph copy inside inner-page sections (service, hire and case-study details) */
+.section-copy {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 720px;
+  color: var(--muted);
+}
+.section-copy + .check-list,
+.check-list + .section-copy { margin-top: 1.25rem; }

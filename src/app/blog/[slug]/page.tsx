@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { RichText } from "@/components/content/RichText";
 import { LinkCard, PageShell, Section } from "@/components/pages/PageParts";
 import { getPost, posts, readingTime } from "@/content/posts";
 import { getService } from "@/content/services";
 import { PERSON_ID, WEBSITE_ID, pageMetadata } from "@/lib/seo";
-import { absoluteUrl, site } from "@/lib/site";
+import { SITE_URL, absoluteUrl, site } from "@/lib/site";
+import { sentenceCase } from "@/lib/utils";
 
 export const dynamicParams = false;
 
@@ -37,9 +40,9 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound();
   const path = `/blog/${slug}`;
   const related = post.relatedServices.map(getService).filter((s) => s !== undefined);
-  const relatedPosts = posts
-    .filter((candidate) => candidate.slug !== post.slug && candidate.tags.some((tag) => post.tags.includes(tag)))
-    .slice(0, 3);
+  const relatedPosts = post.relatedPosts
+    ? post.relatedPosts.map(getPost).filter((p) => p !== undefined)
+    : posts.filter((candidate) => candidate.slug !== post.slug && candidate.tags.some((tag) => post.tags.includes(tag))).slice(0, 3);
 
   const schema = {
     "@type": "BlogPosting",
@@ -48,10 +51,10 @@ export default async function PostPage({ params }: Props) {
     description: post.description,
     datePublished: post.published,
     dateModified: post.updated,
-    author: { "@id": PERSON_ID },
+    author: { "@type": "Person", "@id": PERSON_ID, name: site.name, url: SITE_URL },
     publisher: { "@id": PERSON_ID },
     isPartOf: { "@id": WEBSITE_ID },
-    mainEntityOfPage: absoluteUrl(path),
+    mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(path) },
     image: absoluteUrl(site.ogImage),
     keywords: post.tags.join(", "),
     inLanguage: "en",
@@ -67,10 +70,11 @@ export default async function PostPage({ params }: Props) {
       eyebrow={post.tags[0]}
       title={post.title}
       intro={[post.intro]}
+      faqs={post.faqs}
       schema={[schema]}
       heroExtra={
         <div className="post-meta">
-          <span>By {site.name}</span>
+          <span>By <Link href="/about">{site.name}</Link></span>
           <time dateTime={post.published}>Published {formatDate(post.published)}</time>
           {post.updated !== post.published ? <time dateTime={post.updated}>Updated {formatDate(post.updated)}</time> : null}
           <span>{readingTime(post)} min read</span>
@@ -83,12 +87,16 @@ export default async function PostPage({ params }: Props) {
             {post.sections.map((s) => (
               <div key={s.heading}>
                 <h2>{s.heading}</h2>
-                {s.paragraphs.map((p) => <p key={p}>{p}</p>)}
+                {s.paragraphs.map((p) => <p key={p}><RichText text={p} /></p>)}
                 {s.list ? (
                   <ul>
-                    {s.list.map((li) => <li key={li}>{li}</li>)}
+                    {s.list.map((li) => <li key={li}><RichText text={li} /></li>)}
                   </ul>
                 ) : null}
+                {s.code ? (
+                  <pre><code data-language={s.code.language}>{s.code.content}</code></pre>
+                ) : null}
+                {s.after?.map((p) => <p key={p}><RichText text={p} /></p>)}
               </div>
             ))}
           </article>
@@ -97,7 +105,7 @@ export default async function PostPage({ params }: Props) {
       <Section title="Related services" label="Need help?" surface>
         <div className="card-grid">
           {related.map((s) => (
-            <LinkCard key={s.slug} href={`/services/${s.slug}`} title={s.name} text={s.short} />
+            <LinkCard key={s.slug} href={`/services/${s.slug}`} title={s.name} text={s.short} cta={`Explore ${sentenceCase(s.name)}`} />
           ))}
         </div>
       </Section>

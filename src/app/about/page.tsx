@@ -35,7 +35,7 @@ export default function AboutPage() {
         "I'm Harshit Shukla, a freelance full-stack developer, AI engineer and SEO specialist. I build web applications, SaaS products, backends and AI features end to end, and I make sure they're fast, crawlable and structured to rank.",
         "I work remotely with clients across India and worldwide.",
       ]}
-      schema={[{ "@type": "AboutPage", url: absoluteUrl("/about"), name: "About Harshit Shukla", mainEntity: { "@id": PERSON_ID } }]}
+      schema={[{ "@type": "ProfilePage", "@id": `${absoluteUrl("/about")}#profile`, url: absoluteUrl("/about"), name: "About Harshit Shukla", mainEntity: { "@id": PERSON_ID } }]}
     >
       <Section title="Experience" label="Production work">
         <div className="card-grid">

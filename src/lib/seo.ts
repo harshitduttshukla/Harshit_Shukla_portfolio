@@ -40,34 +40,14 @@ export function pageMetadata({ title, description, path, type = "website", publi
 
 type Schema = Record<string, unknown>;
 
-export const BUSINESS_ID = `${SITE_URL}/#business`;
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
-export const businessSchema: Schema = {
-  "@type": "ProfessionalService",
-  "@id": BUSINESS_ID,
-  name: `${site.name} — ${site.shortTitle}`,
-  url: SITE_URL,
-  image: absoluteUrl(site.ogImage),
-  logo: absoluteUrl("/harshit-shukla-portrait.png"),
-  description:
-    "Freelance full-stack development, AI app development and technical SEO for startups and businesses in India and worldwide, delivered remotely.",
-  email: `mailto:${site.email}`,
-  telephone: site.phone,
-  priceRange: "₹₹",
-  founder: { "@id": PERSON_ID },
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: site.country,
-  },
-  areaServed: [
-    { "@type": "Country", name: "India" },
-    "Worldwide (remote)",
-  ],
-  sameAs: [...site.sameAs],
-};
-
+/**
+ * The site's one entity: Harshit Shukla, an individual freelance developer.
+ * Deliberately a Person (not ProfessionalService/LocalBusiness): there is no
+ * registered business or public office address to describe.
+ */
 export const personSchema: Schema = {
   "@type": "Person",
   "@id": PERSON_ID,
@@ -75,12 +55,11 @@ export const personSchema: Schema = {
   url: SITE_URL,
   image: absoluteUrl("/harshit-shukla-portrait.png"),
   jobTitle: site.jobTitle,
+  description:
+    "Freelance full-stack developer in India building websites, Next.js applications, SaaS products, AI/LLM features and technical SEO for clients in India and worldwide, delivered remotely.",
   email: `mailto:${site.email}`,
-  worksFor: { "@id": BUSINESS_ID },
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: site.country,
-  },
+  telephone: site.phone,
+  homeLocation: { "@type": "Country", name: "India" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Lovely Professional University" },
   knowsAbout: [
     "Full-stack web development",

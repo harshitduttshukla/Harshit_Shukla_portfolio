@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell, Section } from "@/components/pages/PageParts";
-import { BUSINESS_ID, pageMetadata, type Faq } from "@/lib/seo";
+import { PERSON_ID, pageMetadata, type Faq } from "@/lib/seo";
 import { formatInr, startingPrices } from "@/lib/pricing";
 import { absoluteUrl } from "@/lib/site";
 
@@ -39,7 +39,7 @@ export default function PricingPage() {
       name: p.name,
       description: p.forWho,
       priceSpecification: { "@type": "PriceSpecification", minPrice: p.amount, priceCurrency: "INR" },
-      seller: { "@id": BUSINESS_ID },
+      seller: { "@id": PERSON_ID },
     })),
   };
 

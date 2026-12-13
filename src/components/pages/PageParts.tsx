@@ -5,6 +5,8 @@ import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, faqSchema, type Crumb, type Faq } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { RichText } from "@/components/content/RichText";
+import type { DetailBlock } from "@/content/types";
 
 export function CtaButtons() {
   return (
@@ -63,7 +65,16 @@ export function CtaBand({
   );
 }
 
-export function LinkCard({ href, title, text, meta }: { href: string; title: string; text: string; meta?: string }) {
+/** Default call-to-action text that matches the destination type. */
+function defaultCta(href: string): string {
+  if (href.startsWith("/work/")) return "Read case study";
+  if (href.startsWith("/services/")) return "Explore this service";
+  if (href.startsWith("/blog/")) return "Read the guide";
+  if (href.startsWith("/hire/")) return "See hiring details";
+  return "Learn more";
+}
+
+export function LinkCard({ href, title, text, meta, cta }: { href: string; title: string; text: string; meta?: string; cta?: string }) {
   return (
     <article className="info-card service-card">
       {meta ? <span className="badge">{meta}</span> : null}
@@ -72,9 +83,27 @@ export function LinkCard({ href, title, text, meta }: { href: string; title: str
       </h3>
       <p>{text}</p>
       <Link href={href} className="text-link">
-        Read case study <ArrowRight size={15} aria-hidden="true" />
+        {cta ?? defaultCta(href)} <ArrowRight size={15} aria-hidden="true" />
       </Link>
     </article>
+  );
+}
+
+/** Copy block for service / hire / case-study pages. Paragraphs support RichText links. */
+export function DetailSection({ block, surface }: { block: DetailBlock; surface?: boolean }) {
+  return (
+    <Section title={block.heading} label={block.label} surface={surface}>
+      {block.paragraphs.length ? (
+        <div className="section-copy">
+          {block.paragraphs.map((p) => <p key={p}><RichText text={p} /></p>)}
+        </div>
+      ) : null}
+      {block.list ? (
+        <ul className="check-list">
+          {block.list.map((li) => <li key={li}><RichText text={li} /></li>)}
+        </ul>
+      ) : null}
+    </Section>
   );
 }
 

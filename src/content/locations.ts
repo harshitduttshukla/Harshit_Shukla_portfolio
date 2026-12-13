@@ -1,4 +1,6 @@
+import { formatInr, startingPrices } from "@/lib/pricing";
 import type { Faq } from "@/lib/seo";
+import type { DetailBlock } from "./types";
 
 export type Location = {
   slug: string;
@@ -13,19 +15,27 @@ export type Location = {
   steps: { title: string; text: string }[];
   faqs: Faq[];
   areaServed: { type: "Country" | "City" | "State" | "Place"; name: string }[];
+  /** Extra content sections. Paragraphs and list items support [text](/link) markup. */
+  details?: DetailBlock[];
+  /** Blog post slugs shown under "Before you hire". */
+  guides?: string[];
+  /** Case study slugs shown under "Relevant work". */
+  caseStudies?: string[];
+  /** Last meaningful content change (YYYY-MM-DD), used for the sitemap. */
+  updated?: string;
 };
 
 export const locations: Location[] = [
   {
     slug: "freelance-web-developer-india",
     region: "India",
-    metaTitle: "Freelance Web Developer in India — Remote, Pan-India | Harshit Shukla",
+    metaTitle: "Hire a Freelance Web Developer in India | Harshit Shukla",
     metaDescription:
-      "Hire a freelance web developer in India for websites, web apps, SaaS and SEO. Remote across Bengaluru, Delhi NCR, Mumbai, Pune, Hyderabad and beyond. INR pricing.",
-    h1: "Freelance web developer in India, working remotely with businesses nationwide",
+      "Hire a freelance web developer in India for business websites, Next.js apps, SaaS and SEO. Fixed INR quotes, milestone payments, IST hours and full code handover.",
+    h1: "Hire a freelance web developer in India for websites, web apps and SEO",
     intro: [
-      "I work with startups, agencies and businesses across India — Bengaluru, Delhi NCR, Mumbai, Pune, Hyderabad, Chennai and smaller cities alike. Everything is done remotely, so where you're based doesn't matter.",
-      "You get transparent INR pricing, GST-friendly invoicing on request, communication in English or Hindi, and a developer who understands Indian payment flows like UPI and Razorpay.",
+      "I'm Harshit Shukla, a freelance full-stack developer in India. I work with startups, agencies and businesses across the country — Bengaluru, Delhi NCR, Mumbai, Pune, Hyderabad, Chennai and smaller cities alike. Everything is done remotely, so where you're based doesn't matter.",
+      "You get a fixed quote in INR, milestone-based payments, communication in English or Hindi, and a developer who has built Indian payment flows such as UPI with dynamic QR codes.",
     ],
     timeZone: {
       heading: "Same time zone, full working day",
@@ -50,11 +60,58 @@ export const locations: Location[] = [
       { title: "Launch & support", text: "Go-live, handover and optional monthly support." },
     ],
     faqs: [
+      { q: "How much does it cost to hire a freelance web developer in India?", a: `My starter websites begin at ${formatInr(startingPrices.starterWebsite)}, business websites with SEO at ${formatInr(startingPrices.businessWebsite)}, and web apps or MVPs at ${formatInr(startingPrices.webApp)}. You get a fixed INR quote after a short call.` },
       { q: "Do you only work with clients in one city?", a: "No. I work remotely with clients all over India." },
+      { q: "Who owns the code, domain and hosting?", a: "You do. The domain and hosting are registered in your name, the code lives in your repository, and full ownership transfers to you on payment." },
       { q: "Can you provide a GST invoice?", a: "Please mention it during scoping and we'll agree the invoicing details before the project starts." },
       { q: "Can we meet in person?", a: "Most work is remote, which keeps costs down. Kick-off and review sessions happen over video calls." },
     ],
     areaServed: [{ type: "Country", name: "India" }],
+    updated: "2026-12-13",
+    caseStudies: ["apartment-booking-system", "obd-smart-dashboard", "vrumo-vehicle-care"],
+    guides: ["hire-remote-developer-from-india", "website-development-cost-india", "freelance-developer-vs-agency", "questions-to-ask-before-hiring-web-developer"],
+    details: [
+      {
+        heading: "What I can build for your business",
+        label: "Services",
+        paragraphs: [
+          "One developer can take your project from planning to launch. The most common requests from Indian businesses are:",
+        ],
+        list: [
+          "[Business websites](/services/website-development) with service pages, enquiry forms, click-to-call and WhatsApp buttons",
+          "[Next.js websites and web apps](/services/nextjs-development) that load fast on mobile networks and are easy for Google to crawl",
+          "[SaaS products, portals and dashboards](/services/saas-development) with logins, roles and payments through UPI or Razorpay",
+          "[AI chatbots and automation](/services/ai-app-development) that answer from your own content and pass leads to WhatsApp",
+          "[Technical SEO](/services/seo-services) audits and fixes, including Search Console and Google Analytics setup",
+        ],
+      },
+      {
+        heading: "How projects are scoped and priced",
+        label: "INR pricing",
+        paragraphs: [
+          "We start with a free call or WhatsApp chat about your goals, pages and features. I then send a written scope with milestones and a fixed price in Indian Rupees, so you know the total before any work begins.",
+          `Published starting prices: starter websites from ${formatInr(startingPrices.starterWebsite)}, business websites with SEO from ${formatInr(startingPrices.businessWebsite)}, web apps from ${formatInr(startingPrices.webApp)}, SaaS products from ${formatInr(startingPrices.saas)} and monthly SEO from ${formatInr(startingPrices.monthlySeo)}. The [pricing page](/pricing) lists what each includes, and the [website development cost guide](/blog/website-development-cost-india) explains what moves the price up or down.`,
+        ],
+      },
+      {
+        heading: "Ways to work together",
+        label: "Engagement models",
+        paragraphs: [],
+        list: [
+          "Fixed-price project: scope, milestones and a fixed INR quote, paid as stages are delivered",
+          "Monthly support: updates, fixes, monitoring and SEO improvements after launch",
+          "Contract developer: I join your existing team, repository and tools for a set period",
+        ],
+      },
+      {
+        heading: "Code ownership, handover and support",
+        label: "Handover",
+        paragraphs: [
+          "Your domain, hosting and code repository are set up in your name from day one, so you're never locked in to me. At launch you get the source code, setup notes and a walkthrough so another developer or your own team can continue.",
+          "After launch, optional monthly support covers updates, backups, forms, speed and SEO checks. My [website maintenance checklist](/blog/website-maintenance-checklist) shows what that involves.",
+        ],
+      },
+    ],
   },
   {
     slug: "remote-developer-for-usa",
@@ -99,6 +156,9 @@ export const locations: Location[] = [
       { q: "Do you build sites that rank on Google in the US?", a: "Yes. Every site includes technical SEO, structured data and fast Core Web Vitals, and content can be targeted at US search terms and cities." },
     ],
     areaServed: [{ type: "Country", name: "United States" }],
+    updated: "2026-12-13",
+    caseStudies: ["apartment-booking-system", "seo-content-intelligence", "reelsave-instagram-reels-downloader"],
+    guides: ["cost-to-hire-web-developer-usa-vs-offshore", "hire-remote-developer-from-india", "freelance-developer-vs-agency"],
   },
   {
     slug: "remote-developer-for-uk",
@@ -139,6 +199,8 @@ export const locations: Location[] = [
       { q: "What hours are you available?", a: "I'm available for live calls during UK mornings and early afternoons on weekdays." },
     ],
     areaServed: [{ type: "Country", name: "United Kingdom" }],
+    updated: "2026-12-13",
+    guides: ["hire-remote-developer-from-india", "freelance-developer-vs-agency"],
   },
   {
     slug: "remote-developer-for-uae",
@@ -179,6 +241,8 @@ export const locations: Location[] = [
       { q: "Can we pay in AED?", a: "Yes, projects for UAE clients are quoted in AED." },
     ],
     areaServed: [{ type: "Country", name: "United Arab Emirates" }],
+    updated: "2026-12-13",
+    guides: ["hire-remote-developer-from-india", "freelance-developer-vs-agency"],
   },
   {
     slug: "remote-developer-for-australia",
@@ -219,6 +283,8 @@ export const locations: Location[] = [
       { q: "How do payments work?", a: "Milestone-based payments in AUD via Wise, bank transfer or PayPal." },
     ],
     areaServed: [{ type: "Country", name: "Australia" }],
+    updated: "2026-12-13",
+    guides: ["hire-remote-developer-from-india", "freelance-developer-vs-agency"],
   },
   {
     slug: "remote-developer-for-canada",
@@ -259,6 +325,8 @@ export const locations: Location[] = [
       { q: "Can you work with my existing team?", a: "Yes. I can join your repository, tools and sprint process as an extra developer." },
     ],
     areaServed: [{ type: "Country", name: "Canada" }],
+    updated: "2026-12-13",
+    guides: ["hire-remote-developer-from-india", "freelance-developer-vs-agency"],
   },
 ];
 

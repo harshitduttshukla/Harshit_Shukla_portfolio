@@ -10,6 +10,7 @@
 - Email: harshitshukla6388@gmail.com
 - Stack: Next.js, React, TypeScript, Node.js, FastAPI, PostgreSQL, AWS, Docker, OpenAI/Claude/Gemini APIs
 - Profiles: https://github.com/harshitduttshukla, https://www.linkedin.com/in/harshitshukla2/, https://x.com/Harshitshukla63
+- Not affiliated with OpenAI, Anthropic, Google or other AI providers; integrates their public APIs as an independent developer.
 
 ## Services
 - [Full-Stack Development](https://harshitshukla.dev/services/full-stack-development): One developer for the interface, the API and the database — built, shipped and handed over properly.
@@ -31,7 +32,7 @@
 - [BrainFry](https://harshitshukla.dev/work/brainfry-app): A digital wellness product designed to reduce compulsive short-form video use on Android.
 
 ## Hire by region
-- [India](https://harshitshukla.dev/hire/freelance-web-developer-india): Hire a freelance web developer in India for websites, web apps, SaaS and SEO. Remote across Bengaluru, Delhi NCR, Mumbai, Pune, Hyderabad and beyond. INR pricing.
+- [India](https://harshitshukla.dev/hire/freelance-web-developer-india): Hire a freelance web developer in India for business websites, Next.js apps, SaaS and SEO. Fixed INR quotes, milestone payments, IST hours and full code handover.
 - [USA](https://harshitshukla.dev/hire/remote-developer-for-usa): Hire a remote full-stack, Next.js and AI developer from India for US startups. Overlap with EST/PST mornings, USD pricing, async-first communication.
 - [UK](https://harshitshukla.dev/hire/remote-developer-for-uk): Remote full-stack and Next.js developer for UK businesses and agencies. Strong GMT/BST overlap, GBP pricing, GDPR-aware builds and technical SEO.
 - [UAE](https://harshitshukla.dev/hire/remote-developer-for-uae): Remote web, app and SEO developer for businesses in Dubai, Abu Dhabi and the UAE. Near-identical time zone to India, AED pricing, WhatsApp-first communication.
@@ -47,14 +48,14 @@
 - [Why is my website not showing on Google? 9 common reasons and fixes](https://harshitshukla.dev/blog/why-website-not-showing-on-google): Your new website isn't appearing in Google search? Here are the nine most common causes, from noindex tags to missing sitemaps, and exactly how to fix each one.
 - [Freelance developer vs agency: which should you hire?](https://harshitshukla.dev/blog/freelance-developer-vs-agency): Comparing a freelance web developer with a development agency on cost, speed, communication, risk and quality, so you can choose the right fit for your project.
 - [12 questions to ask before hiring a web developer](https://harshitshukla.dev/blog/questions-to-ask-before-hiring-web-developer): A practical checklist of questions to ask any web developer before you hire them, covering portfolio, ownership, SEO, timelines, payments and support.
-- [Core Web Vitals explained for business owners](https://harshitshukla.dev/blog/core-web-vitals-guide): A plain-English guide to Google's Core Web Vitals (LCP, INP and CLS): good thresholds, how to test real-user data and practical fixes for slow or unstable pages.
-- [Should you add an AI chatbot to your business website?](https://harshitshukla.dev/blog/ai-chatbot-for-business-website): When an AI chatbot actually helps a business website, what it can and can't do, how it's built with your own data, and what to consider before adding one.
+- [Core Web Vitals explained: LCP, INP and CLS (and how to fix them)](https://harshitshukla.dev/blog/core-web-vitals-guide): A plain-English guide to Core Web Vitals: what LCP, INP and CLS measure, Google's thresholds, field vs lab data, and practical fixes with a debugging workflow.
+- [AI chatbot for business websites: cost, benefits and setup](https://harshitshukla.dev/blog/ai-chatbot-for-business-website): What an AI chatbot for a business website costs, how it works (RAG), free vs custom options, worked cost examples in INR and USD, and when it isn't worth it.
 - [Schema markup for small businesses: a practical guide](https://harshitshukla.dev/blog/schema-markup-guide-small-business): What schema markup is, which types matter for small business websites (LocalBusiness, Service, FAQ, Review), and how structured data helps search visibility.
 - [Website maintenance checklist: what to check every month](https://harshitshukla.dev/blog/website-maintenance-checklist): A simple monthly and yearly website maintenance checklist covering backups, security updates, speed, SEO, broken links and forms, so your site keeps working.
 - [How much does it cost to build a SaaS MVP?](https://harshitshukla.dev/blog/saas-mvp-development-cost): What determines the cost of building a SaaS MVP: features, user roles, payments, integrations and AI. Typical budget ranges and how to keep the first version lean.
-- [Hiring a remote developer from India: a guide for US, UK and UAE businesses](https://harshitshukla.dev/blog/hire-remote-developer-from-india): How businesses in the USA, UK, UAE and Europe can hire a remote freelance developer in India: time zones, payments, contracts, communication and avoiding common risks.
+- [How to hire a remote developer from India: a practical guide](https://harshitshukla.dev/blog/hire-remote-developer-from-india): How to hire a remote developer from India: evaluating skills and portfolios, freelancer vs agency, contracts, IP ownership, payments, time zones and handover.
 - [How to build a landing page that converts visitors into enquiries](https://harshitshukla.dev/blog/landing-page-that-converts): The essential elements of a landing page that converts: clear headline, proof, a single call to action, speed and mobile design, with a practical checklist.
-- [WordPress to Next.js migration: a practical SEO checklist](https://harshitshukla.dev/blog/wordpress-to-nextjs-migration-seo): Plan a WordPress to Next.js migration without losing important pages. A practical checklist for URL mapping, redirects, metadata, content, launch and Search Console monitoring.
+- [WordPress to Next.js migration: a practical SEO checklist](https://harshitshukla.dev/blog/wordpress-to-nextjs-migration-seo): A step-by-step WordPress to Next.js migration checklist: URL inventory, redirect mapping, metadata, sitemaps, structured data, launch checks and rollback planning.
 - [How to optimise your Google Business Profile to get more calls](https://harshitshukla.dev/blog/google-business-profile-optimization): Step-by-step tips to optimise your Google Business Profile: categories, services, photos, reviews, posts and consistency with your website for better local rankings.
 
 ## Contact

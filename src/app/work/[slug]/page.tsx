@@ -4,9 +4,11 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { LinkCard, PageShell, Section } from "@/components/pages/PageParts";
 import { caseStudies, getCaseStudy } from "@/content/caseStudies";
+import { getPost } from "@/content/posts";
 import { getService } from "@/content/services";
 import { PERSON_ID, pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
+import { sentenceCase } from "@/lib/utils";
 
 export const dynamicParams = false;
 
@@ -29,6 +31,7 @@ export default async function CaseStudyPage({ params }: Props) {
   if (!study) notFound();
   const path = `/work/${slug}`;
   const related = study.services.map(getService).filter((s) => s !== undefined);
+  const guides = (study.relatedPosts ?? []).map(getPost).filter((p) => p !== undefined);
 
   const schema = {
     "@type": "CreativeWork",
@@ -37,6 +40,7 @@ export default async function CaseStudyPage({ params }: Props) {
     description: study.metaDescription,
     url: absoluteUrl(path),
     creator: { "@id": PERSON_ID },
+    author: { "@id": PERSON_ID },
     genre: study.category,
     keywords: study.tech.join(", "),
   };
@@ -95,13 +99,22 @@ export default async function CaseStudyPage({ params }: Props) {
       <Section title="Need something similar?" label="Related services" surface>
         <div className="card-grid">
           {related.map((s) => (
-            <LinkCard key={s.slug} href={`/services/${s.slug}`} title={s.name} text={s.short} />
+            <LinkCard key={s.slug} href={`/services/${s.slug}`} title={s.name} text={s.short} cta={`Explore ${sentenceCase(s.name)}`} />
           ))}
         </div>
         <p style={{ marginTop: "1.5rem" }}>
           <Link className="text-link" href="/work">See all case studies</Link>
         </p>
       </Section>
+      {guides.length ? (
+        <Section title="Related guides" label="Learn more">
+          <div className="card-grid">
+            {guides.map((g) => (
+              <LinkCard key={g.slug} href={`/blog/${g.slug}`} title={g.title} text={g.description} />
+            ))}
+          </div>
+        </Section>
+      ) : null}
     </PageShell>
   );
 }

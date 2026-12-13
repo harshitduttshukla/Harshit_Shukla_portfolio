@@ -1,7 +1,19 @@
 import { formatInr, startingPrices } from "@/lib/pricing";
+import type { Faq } from "@/lib/seo";
+import { plainText } from "@/components/content/RichText";
 import { morePosts } from "./morePosts";
 
-export type PostSection = { heading: string; paragraphs: string[]; list?: string[] };
+/**
+ * paragraphs/list items support inline [text](/link) and `code` markup.
+ * Render order: paragraphs → list → code block → `after` paragraphs.
+ */
+export type PostSection = {
+  heading: string;
+  paragraphs: string[];
+  list?: string[];
+  after?: string[];
+  code?: { language: string; content: string };
+};
 
 export type Post = {
   slug: string;
@@ -14,6 +26,10 @@ export type Post = {
   intro: string;
   sections: PostSection[];
   relatedServices: string[];
+  /** Visible FAQ (also emitted as FAQPage JSON-LD). Plain text only. */
+  faqs?: Faq[];
+  /** Hand-picked related guides; falls back to tag matching when omitted. */
+  relatedPosts?: string[];
 };
 
 const basePosts: Post[] = [
@@ -22,12 +38,12 @@ const basePosts: Post[] = [
     title: "How much does website development cost in India?",
     metaTitle: "Website Development Cost in India (2026 Guide) | Harshit Shukla",
     description:
-      "A practical guide to website development costs in India: what drives the price, typical ranges by website type, and how to avoid paying for the wrong things.",
+      "A practical guide to website development costs in India: what drives the price, starting prices by type, hosting, maintenance and SEO costs, and how to budget.",
     published: "2026-11-22",
-    updated: "2026-11-22",
+    updated: "2026-12-13",
     tags: ["Website cost", "India", "Business websites"],
     intro:
-      "“How much will my website cost?” is the first question almost every client asks. The honest answer is “it depends” — but it depends on a handful of predictable things. Here's how I think about pricing as a freelance developer, so you can budget sensibly.",
+      "“How much will my website cost?” is the first question almost every client asks. Short answer: it depends mainly on how many unique page designs and custom features you need, plus recurring costs for hosting, maintenance and SEO. Below I explain what drives the price and share my own published starting prices, clearly separated from general advice, so you can budget sensibly.",
     sections: [
       {
         heading: "What actually drives the cost",
@@ -41,10 +57,70 @@ const basePosts: Post[] = [
         ],
       },
       {
-        heading: "Typical ranges by type of website",
+        heading: "My starting prices by type of website",
         paragraphs: [
-          `My starter websites begin at ${formatInr(startingPrices.starterWebsite)}. A business website with service pages and SEO setup starts at ${formatInr(startingPrices.businessWebsite)}.`,
-          `Projects with logins, dashboards or payments typically need a web application. My web apps start at ${formatInr(startingPrices.webApp)}, and SaaS products with multiple user roles and subscriptions start at ${formatInr(startingPrices.saas)}.`,
+          "These are my own published starting prices as a freelance developer, not market averages. Other developers and agencies price differently, and every project gets a fixed quote after scoping:",
+        ],
+        list: [
+          `Starter website (up to 5 pages, mobile-friendly, contact form and WhatsApp button, basic on-page SEO): from ${formatInr(startingPrices.starterWebsite)}`,
+          `Business website with SEO (service and location pages, technical SEO and schema, analytics setup): from ${formatInr(startingPrices.businessWebsite)}`,
+          `Web app or MVP (logins, roles, custom backend and database, admin dashboard): from ${formatInr(startingPrices.webApp)}`,
+          `SaaS product (multi-tenant architecture, subscription-ready billing, role-based dashboards): from ${formatInr(startingPrices.saas)}`,
+          `AI feature such as a chatbot or document workflow: from ${formatInr(startingPrices.aiFeature)}`,
+        ],
+        after: ["The [pricing page](/pricing) lists what each package includes."],
+      },
+      {
+        heading: "Basic vs custom business websites",
+        paragraphs: [
+          "A basic website uses a simple layout to present who you are, what you do and how to contact you. A custom business website is planned around what customers search for: a separate page for each service, stronger calls to action, structured data and speed work, so it can bring in enquiries from Google. The difference in price is mostly the extra planning, page designs and SEO work.",
+        ],
+      },
+      {
+        heading: "E-commerce websites",
+        paragraphs: [
+          "Online stores vary more than any other type of site, so I quote them after scoping. The main cost drivers are the number of products and variants, the platform (a hosted store builder, WooCommerce or a custom build), payment gateways such as Razorpay, shipping and tax rules, inventory sync and order notifications. Hosted store builders also add monthly platform and app fees.",
+        ],
+      },
+      {
+        heading: "SaaS applications and AI-enabled websites",
+        paragraphs: [
+          "If visitors need to log in, manage data or pay a subscription, you are building a web application rather than a website, and the scope drives the price. My guides on [what a SaaS MVP costs](/blog/saas-mvp-development-cost) and [AI chatbots for business websites](/blog/ai-chatbot-for-business-website) explain those budgets, including the ongoing AI usage costs that a normal website doesn't have.",
+        ],
+      },
+      {
+        heading: "Hosting, domain and other recurring costs",
+        paragraphs: ["Budget for these every year, separately from the build:"],
+        list: [
+          "Domain name renewal; compare the renewal price, not just the discounted first-year price",
+          "Hosting; small static sites can often run on free or low-cost tiers, while web apps with databases need paid servers",
+          "Business email, if you want addresses on your own domain",
+          "Paid themes, plugins or app subscriptions, mainly on WordPress and store builders",
+          "Third-party services such as SMS, WhatsApp messaging, maps or AI model usage",
+        ],
+        after: [
+          "SSL certificates are usually free through your host or Let's Encrypt. Make sure the domain and hosting are registered in your name.",
+        ],
+      },
+      {
+        heading: "Maintenance costs",
+        paragraphs: [
+          "Websites need updates, backups, form checks and occasional fixes. WordPress sites need regular plugin and core updates; static Next.js sites need less, but still need dependency updates and content changes. I quote monthly support based on how much you expect to change. My [website maintenance checklist](/blog/website-maintenance-checklist) shows what's involved, so you can decide what to do yourself.",
+        ],
+      },
+      {
+        heading: "SEO costs",
+        paragraphs: [
+          `Building an SEO-ready site is a one-time cost; growing rankings is ongoing work. My [SEO services](/services/seo-services) start at ${formatInr(startingPrices.seoAudit)} for a technical audit with priority fixes, and ${formatInr(startingPrices.monthlySeo)} per month for ongoing SEO. Be wary of anyone who guarantees a #1 ranking.`,
+        ],
+      },
+      {
+        heading: "One-time vs recurring expenses",
+        paragraphs: [],
+        list: [
+          "One-time: planning, design, development, content entry, initial SEO setup, launch",
+          "Yearly: domain renewal, hosting (often billed monthly or yearly), paid plugins or licences",
+          "Monthly (optional): maintenance and support, ongoing SEO, AI or messaging usage",
         ],
       },
       {
@@ -60,11 +136,17 @@ const basePosts: Post[] = [
       {
         heading: "How to get an accurate quote",
         paragraphs: [
-          "Write down the pages you need, three websites you like, the actions you want visitors to take (call, WhatsApp, form, purchase), and your launch date. With that, any developer can give you a fixed, meaningful quote instead of a guess.",
+          "Write down the pages you need, three websites you like, the actions you want visitors to take (call, WhatsApp, form, purchase), and your launch date. With that, any developer can give you a fixed, meaningful quote instead of a guess. If you'd like one from me, see [how I work with businesses in India](/hire/freelance-web-developer-india) or [send your brief](/contact).",
         ],
       },
     ],
+    faqs: [
+      { q: "How much does a basic website cost in India?", a: `Prices vary widely between freelancers and agencies. My starter websites begin at ${formatInr(startingPrices.starterWebsite)} for up to five pages with a contact form, WhatsApp button and basic SEO.` },
+      { q: "Is a website a one-time cost?", a: "The build is usually a one-time cost, but domain renewal and hosting recur every year, and maintenance or SEO support is ongoing if you choose it." },
+      { q: "Do I pay for hosting separately?", a: "Usually yes. Hosting and the domain should be registered in your name and billed by the provider, so you keep full control. Small static sites can often use free or low-cost hosting tiers." },
+    ],
     relatedServices: ["website-development", "seo-services"],
+    relatedPosts: ["website-maintenance-checklist", "nextjs-vs-wordpress-business-website", "saas-mvp-development-cost"],
   },
   {
     slug: "nextjs-vs-wordpress-business-website",
@@ -73,7 +155,7 @@ const basePosts: Post[] = [
     description:
       "Should your business website be built with Next.js or WordPress? A developer's comparison of speed, SEO, security, editing and cost.",
     published: "2026-11-22",
-    updated: "2026-11-22",
+    updated: "2026-12-13",
     tags: ["Next.js", "WordPress", "SEO"],
     intro:
       "WordPress powers a huge share of the web, and Next.js has become the default for modern React websites. Both can work well. The right choice depends on how your business will actually use the site.",
@@ -81,7 +163,7 @@ const basePosts: Post[] = [
       {
         heading: "Speed and Core Web Vitals",
         paragraphs: [
-          "Next.js sites can be pre-rendered to static HTML and served from a CDN, which makes them very fast by default. WordPress can be fast too, but it usually needs caching plugins, careful theme choice and regular maintenance to stay that way.",
+          "Next.js sites can be pre-rendered to static HTML and served from a CDN, which makes them fast by default. WordPress can be fast too, but it usually needs caching plugins, careful theme choice and regular maintenance to stay that way. Either way, measure real-user results; my [Core Web Vitals guide](/blog/core-web-vitals-guide) explains how.",
         ],
       },
       {
@@ -96,12 +178,15 @@ const basePosts: Post[] = [
       },
       {
         heading: "Editing content",
-        paragraphs: ["WordPress wins on out-of-the-box editing for non-technical teams. With Next.js you either connect a headless CMS or have a developer update content."],
+        paragraphs: ["WordPress wins on out-of-the-box editing for non-technical teams. With Next.js you either connect a headless CMS, keep WordPress as a headless backend, or have a developer update content."],
       },
       {
         heading: "My recommendation",
         paragraphs: ["Choose WordPress if you publish frequently, have non-technical editors, and need many plugins. Choose Next.js if speed, security and SEO control matter most, or if the site will grow into a web application."],
         list: ["Blog-heavy, many editors → WordPress (or headless CMS + Next.js)", "Lead-generation business site → Next.js", "Site that will grow into an app → Next.js"],
+        after: [
+          "Already on WordPress and planning to move? Follow my [WordPress to Next.js migration checklist](/blog/wordpress-to-nextjs-migration-seo) to protect your rankings, or see my [Next.js development service](/services/nextjs-development).",
+        ],
       },
     ],
     relatedServices: ["nextjs-development", "website-development", "seo-services"],
@@ -113,7 +198,7 @@ const basePosts: Post[] = [
     description:
       "A practical, step-by-step approach to building a SaaS MVP: scoping, multi-tenant foundations, auth, billing and launching to real users quickly.",
     published: "2026-11-22",
-    updated: "2026-11-22",
+    updated: "2026-12-13",
     tags: ["SaaS", "MVP", "Startups"],
     intro:
       "The point of an MVP is to learn whether people will use and pay for your product — as quickly and cheaply as possible. Here's the approach I use with founders.",
@@ -130,6 +215,9 @@ const basePosts: Post[] = [
         heading: "3. Get the foundations right",
         paragraphs: ["Some things are expensive to change later, so it's worth doing them properly from day one:"],
         list: ["A relational database such as PostgreSQL", "Tenant-aware data so customers never see each other's records", "Authentication and roles", "A clean API boundary between frontend and backend"],
+        after: [
+          "In the [multi-tenant apartment booking system](/work/apartment-booking-system) I built, these foundations meant Host, Admin and Client roles each saw only their own data, and availability checks were idempotent so concurrent requests couldn't double-book a room. Getting that right early is far cheaper than retrofitting it.",
+        ],
       },
       {
         heading: "4. Charge early",
@@ -138,6 +226,12 @@ const basePosts: Post[] = [
       {
         heading: "5. Launch, measure, iterate",
         paragraphs: ["Put the MVP in front of real users, add basic analytics, talk to them weekly, and plan version two from what they do — not what they say they might do."],
+      },
+      {
+        heading: "Budget and next steps",
+        paragraphs: [
+          "Scope drives cost far more than technology. My guide to [SaaS MVP development cost](/blog/saas-mvp-development-cost) explains the main budget drivers, and my [SaaS & MVP development service](/services/saas-development) describes how I help founders get from idea to first paying users.",
+        ],
       },
     ],
     relatedServices: ["saas-development", "full-stack-development", "backend-api-development"],
@@ -189,6 +283,8 @@ export const posts: Post[] = [...basePosts, ...morePosts];
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 
 export function readingTime(post: Post): number {
-  const text = [post.intro, ...post.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...(s.list ?? [])])].join(" ");
+  const text = plainText(
+    [post.intro, ...post.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...(s.list ?? []), ...(s.after ?? [])]), ...(post.faqs ?? []).flatMap((f) => [f.q, f.a])].join(" "),
+  );
   return Math.max(1, Math.round(text.split(/\s+/).length / 220));
 }

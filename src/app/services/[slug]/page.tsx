@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { LinkCard, PageShell, Section } from "@/components/pages/PageParts";
+import type { ReactNode } from "react";
+import { DetailSection, LinkCard, PageShell, Section } from "@/components/pages/PageParts";
 import { getService, services } from "@/content/services";
 import { getCaseStudy } from "@/content/caseStudies";
-import { BUSINESS_ID, pageMetadata } from "@/lib/seo";
+import { getPost } from "@/content/posts";
+import { PERSON_ID, pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
+import { sentenceCase } from "@/lib/utils";
 
 export const dynamicParams = false;
 
@@ -34,20 +38,8 @@ export default async function ServicePage({ params }: Props) {
   if (!service) notFound();
   const path = `/services/${slug}`;
   const related = service.caseStudies.map(getCaseStudy).filter((c) => c !== undefined);
+  const guides = (service.guides ?? []).map(getPost).filter((p) => p !== undefined);
   const others = services.filter((s) => s.slug !== slug);
-  const relatedGuides: Record<string, { slug: string; title: string; text: string }[]> = {
-    "nextjs-development": [
-      { slug: "wordpress-to-nextjs-migration-seo", title: "WordPress to Next.js migration checklist", text: "URL mapping, redirects, content, launch and search monitoring." },
-      { slug: "core-web-vitals-guide", title: "Core Web Vitals explained", text: "Understand LCP, INP and CLS and how to improve them." },
-    ],
-    "seo-services": [
-      { slug: "core-web-vitals-guide", title: "Core Web Vitals explained", text: "A practical guide to page experience metrics." },
-      { slug: "wordpress-to-nextjs-migration-seo", title: "WordPress to Next.js migration checklist", text: "Protect valuable URLs and search signals during a rebuild." },
-    ],
-    "ai-app-development": [
-      { slug: "ai-chatbot-for-business-website", title: "AI chatbots for business websites", text: "When a chatbot is useful, what it needs and when to wait." },
-    ],
-  };
 
   const schema = {
     "@type": "Service",
@@ -56,9 +48,91 @@ export default async function ServicePage({ params }: Props) {
     serviceType: service.name,
     description: service.metaDescription,
     url: absoluteUrl(path),
-    provider: { "@id": BUSINESS_ID },
-    areaServed: ["India", "Worldwide (remote)"],
+    provider: { "@id": PERSON_ID },
+    areaServed: [{ "@type": "Country", name: "India" }, "Worldwide (remote)"],
   };
+
+  // Sections alternate plain / surface backgrounds in order, so adding content keeps the visual rhythm.
+  const sections: ((surface: boolean) => ReactNode)[] = [
+    (surface) => (
+      <Section key="problems" title="Sound familiar?" label="Common problems" surface={surface}>
+        <ul className="check-list">
+          {service.problems.map((p) => <li key={p}>{p}</li>)}
+        </ul>
+      </Section>
+    ),
+    (surface) => (
+      <Section key="deliverables" title="What you get" label="Deliverables" surface={surface}>
+        <div className="card-grid">
+          {service.deliverables.map((d) => (
+            <article className="info-card" key={d.title}>
+              <h3>{d.title}</h3>
+              <p>{d.text}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
+    ),
+    ...(service.details ?? []).map((block) => function detailSection(surface: boolean) {
+      return <DetailSection key={block.heading} block={block} surface={surface} />;
+    }),
+    (surface) => (
+      <Section key="stack" title="Technology I use" label="Stack" surface={surface}>
+        <ul className="tag-row">
+          {service.stack.map((t) => <li key={t}>{t}</li>)}
+        </ul>
+        <p style={{ marginTop: "1.5rem" }}>
+          <strong>Ideal for:</strong> {service.idealFor.join(" · ")}
+        </p>
+      </Section>
+    ),
+    (surface) => (
+      <Section key="process" title="How we work together" label="Process" surface={surface}>
+        <ol className="step-list">
+          {process.map((s) => (
+            <li key={s.title}>
+              <strong>{s.title}</strong>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p style={{ marginTop: "1.5rem" }}>
+          <Link className="text-link" href="/pricing">See starting prices for every service</Link>
+        </p>
+      </Section>
+    ),
+    ...(related.length
+      ? [(surface: boolean) => (
+          <Section key="work" title="Related work" label="Case studies" surface={surface}>
+            <div className="card-grid">
+              {related.map((c) => (
+                <LinkCard key={c.slug} href={`/work/${c.slug}`} title={c.name} text={c.summary} meta={c.category} cta={`View the ${c.shortName} case study`} />
+              ))}
+            </div>
+          </Section>
+        )]
+      : []),
+    ...(guides.length
+      ? [(surface: boolean) => (
+          <Section key="guides" title="Practical guides" label="Learn more" surface={surface}>
+            <div className="card-grid">
+              {guides.map((guide) => (
+                <LinkCard key={guide.slug} href={`/blog/${guide.slug}`} title={guide.title} text={guide.description} />
+              ))}
+            </div>
+          </Section>
+        )]
+      : []),
+    (surface) => (
+      <Section key="others" title="Other services" label="Explore" surface={surface}>
+        <div className="card-grid">
+          {others.map((s) => (
+            <LinkCard key={s.slug} href={`/services/${s.slug}`} title={s.name} text={s.short} cta={`Explore ${sentenceCase(s.name)}`} />
+          ))}
+        </div>
+      </Section>
+    ),
+  ];
 
   return (
     <PageShell
@@ -73,64 +147,7 @@ export default async function ServicePage({ params }: Props) {
       faqs={service.faqs}
       schema={[schema]}
     >
-      <Section title="Sound familiar?" label="Common problems">
-        <ul className="check-list">
-          {service.problems.map((p) => <li key={p}>{p}</li>)}
-        </ul>
-      </Section>
-      <Section title="What you get" label="Deliverables" surface>
-        <div className="card-grid">
-          {service.deliverables.map((d) => (
-            <article className="info-card" key={d.title}>
-              <h3>{d.title}</h3>
-              <p>{d.text}</p>
-            </article>
-          ))}
-        </div>
-      </Section>
-      <Section title="Technology I use" label="Stack">
-        <ul className="tag-row">
-          {service.stack.map((t) => <li key={t}>{t}</li>)}
-        </ul>
-        <p style={{ marginTop: "1.5rem" }}>
-          <strong>Ideal for:</strong> {service.idealFor.join(" · ")}
-        </p>
-      </Section>
-      <Section title="How we work together" label="Process" surface>
-        <ol className="step-list">
-          {process.map((s) => (
-            <li key={s.title}>
-              <strong>{s.title}</strong>
-              <p>{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-      {related.length ? (
-        <Section title="Related work" label="Case studies">
-          <div className="card-grid">
-            {related.map((c) => (
-              <LinkCard key={c.slug} href={`/work/${c.slug}`} title={c.name} text={c.summary} meta={c.category} />
-            ))}
-          </div>
-        </Section>
-      ) : null}
-      {relatedGuides[slug] ? (
-        <Section title="Practical guides" label="Learn more">
-          <div className="card-grid">
-            {relatedGuides[slug].map((guide) => (
-              <LinkCard key={guide.slug} href={`/blog/${guide.slug}`} title={guide.title} text={guide.text} />
-            ))}
-          </div>
-        </Section>
-      ) : null}
-      <Section title="Other services" label="Explore" surface>
-        <div className="card-grid">
-          {others.map((s) => (
-            <LinkCard key={s.slug} href={`/services/${s.slug}`} title={s.name} text={s.short} />
-          ))}
-        </div>
-      </Section>
+      {sections.map((render, index) => render(index % 2 === 1))}
     </PageShell>
   );
 }

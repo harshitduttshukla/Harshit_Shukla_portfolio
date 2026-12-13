@@ -12,12 +12,14 @@ All three are `NEXT_PUBLIC_*`, so they're baked in at build time — redeploy af
 
 ## Where content lives
 
-- `src/lib/site.ts` — site URL, contact details, `CONTENT_UPDATED` (date used in the sitemap — bump it when you make content changes).
+- `src/lib/site.ts` — site URL, contact details, `CONTENT_UPDATED` (fallback sitemap date for pages without their own `updated` field).
 - `src/lib/seo.ts` — metadata helper and JSON-LD schema builders.
-- `src/content/services.ts` — the 8 service pages (`/services/[slug]`).
+- `src/content/services.ts` — the 8 service pages (`/services/[slug]`). Optional `details` (extra sections), `guides` (blog slugs) and `updated` (sitemap date).
 - `src/content/caseStudies.ts` — case studies (`/work/[slug]`).
 - `src/content/locations.ts` — region pages (`/hire/[slug]`).
-- `src/content/posts.ts` — blog posts (`/blog/[slug]`). Update `updated` when you edit a post.
+- `src/content/posts.ts` + `morePosts.ts` — blog posts (`/blog/[slug]`). Update `updated` only for meaningful edits. Optional `faqs` (visible FAQ + FAQPage schema), `relatedPosts`, and per-section `code`/`after`.
+- Content strings support inline markup: `[anchor](/internal-path)`, `[anchor](https://external)` and `` `code` `` (see `src/components/content/RichText.tsx`).
+- Structured data uses a single `Person` entity (`src/lib/seo.ts`) — no LocalBusiness/ProfessionalService, because there is no public business address.
 - `src/app/pricing/page.tsx` — pricing packages (**prices are placeholders — review them**).
 
 Adding an item to any content array automatically creates the page, adds it to the sitemap and (for services/regions) the footer.

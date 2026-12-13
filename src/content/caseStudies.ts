@@ -1,6 +1,8 @@
 export type CaseStudy = {
   slug: string;
   name: string;
+  /** Short lowercase-friendly name used in link text, e.g. "View the … case study". */
+  shortName: string;
   category: string;
   status: string;
   metaTitle: string;
@@ -15,11 +17,17 @@ export type CaseStudy = {
   tech: string[];
   services: string[];
   links: { label: string; href: string }[];
+  /** Blog post slugs shown under "Related guides". */
+  relatedPosts?: string[];
+  /** Last meaningful content change (YYYY-MM-DD), used for the sitemap. */
+  updated?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
   {
     slug: "reelsave-instagram-reels-downloader",
+    updated: "2026-12-04",
+    shortName: "ReelSave",
     name: "ReelSave – Instagram Reels Downloader",
     previewImage: "/projects/reelsave-hero.webp",
     category: "SaaS web app",
@@ -38,6 +46,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "apartment-booking-system",
+    updated: "2026-12-13",
+    shortName: "apartment booking system",
     name: "Apartment Booking & Reservation Management System",
     category: "SaaS platform",
     status: "Production application",
@@ -74,9 +84,11 @@ export const caseStudies: CaseStudy[] = [
     tech: ["Next.js", "React", "TypeScript", "Node.js", "REST APIs", "PostgreSQL", "JWT / RBAC", "AWS EC2/RDS", "UPI"],
     services: ["saas-development", "backend-api-development", "full-stack-development", "deployment-devops"],
     links: [{ label: "Frontend source", href: "https://github.com/harshitduttshukla/pajasa_website_dashbord_frontend" }],
+    relatedPosts: ["how-to-build-saas-mvp", "saas-mvp-development-cost"],
   },
   {
     slug: "obd-smart-dashboard",
+    shortName: "OBD Smart dashboard",
     name: "OBD Smart Diagnostics Dashboard",
     previewImage: "/projects/obdsmart-hero.webp",
     category: "Data dashboard",
@@ -119,6 +131,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "vrumo-vehicle-care",
+    shortName: "Vrumo vehicle care",
     name: "Vrumo Vehicle Care Platform",
     previewImage: "/projects/vrumo-vehicle-care-hero.webp",
     category: "Full-stack product",
@@ -152,6 +165,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "homeland-investment-platform",
+    updated: "2026-12-13",
+    shortName: "Homeland investment platform",
     name: "Homeland Investment Platform",
     category: "Client project",
     status: "Jul 2026 — Present",
@@ -167,7 +182,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     solution: [
       "Rebuilt the admin and client portals in React and TypeScript.",
-      "Migrated the backend to FastAPI with SQLAlchemy while preserving database compatibility.",
+      "Migrated the backend from Java Spring Boot to FastAPI with SQLAlchemy while preserving business logic and database compatibility.",
       "Implemented JWT authentication and granular role-based access control.",
     ],
     features: ["Role-based admin and investor experiences", "Portfolio tracking and financial analytics dashboards", "Investor onboarding and document management", "JWT authentication and granular access control"],
@@ -182,6 +197,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "seo-content-intelligence",
+    updated: "2026-12-13",
+    shortName: "SEO Content Intelligence",
     name: "SEO Content Intelligence",
     category: "AI SaaS platform",
     status: "MVP platform",
@@ -209,9 +226,11 @@ export const caseStudies: CaseStudy[] = [
     tech: ["Next.js", "React", "TypeScript", "FastAPI", "Python", "PostgreSQL", "SQLAlchemy", "Gemini"],
     services: ["seo-services", "ai-app-development", "saas-development"],
     links: [{ label: "GitHub", href: "https://github.com/harshitduttshukla/seo_content_agent" }],
+    relatedPosts: ["ai-chatbot-for-business-website", "why-website-not-showing-on-google"],
   },
   {
     slug: "brainfry-app",
+    shortName: "BrainFry",
     name: "BrainFry",
     category: "Mobile product",
     status: "In development",

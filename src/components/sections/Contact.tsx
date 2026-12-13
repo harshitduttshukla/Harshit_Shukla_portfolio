@@ -145,7 +145,8 @@ export function Contact({ asPage = false }: { asPage?: boolean }) {
         const result = (await response.json()) as { success?: boolean };
         if (!response.ok || !result.success) throw new Error("Submission failed");
         setStatus("success");
-        sendGAEvent("event", "generate_lead", { form_name: "contact" });
+        // Only fixed select-menu values are sent: never name, email, company or free text.
+        sendGAEvent("event", "generate_lead", { form_name: "contact", project_type: values.projectType, budget_band: values.budget });
         setValues(initialValues);
       } catch {
         setStatus("error");

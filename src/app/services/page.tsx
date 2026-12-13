@@ -3,6 +3,7 @@ import { LinkCard, PageShell, Section } from "@/components/pages/PageParts";
 import { services } from "@/content/services";
 import { locations } from "@/content/locations";
 import { pageMetadata } from "@/lib/seo";
+import { sentenceCase } from "@/lib/utils";
 
 export const metadata: Metadata = pageMetadata({
   title: "Services — Full-Stack, SaaS, AI Apps & SEO | Harshit Shukla",
@@ -25,14 +26,14 @@ export default function ServicesPage() {
       <Section title="What I can help with" label="All services">
         <div className="card-grid">
           {services.map((s) => (
-            <LinkCard key={s.slug} href={`/services/${s.slug}`} title={s.name} text={s.short} />
+            <LinkCard key={s.slug} href={`/services/${s.slug}`} title={s.name} text={s.short} cta={`Explore ${sentenceCase(s.name)}`} />
           ))}
         </div>
       </Section>
       <Section title="Where I work" label="Remote, worldwide" surface>
         <div className="card-grid">
           {locations.map((l) => (
-            <LinkCard key={l.slug} href={`/hire/${l.slug}`} title={l.region} text={l.timeZone.overlap} />
+            <LinkCard key={l.slug} href={`/hire/${l.slug}`} title={l.region} text={l.timeZone.overlap} cta={`Hiring details for ${l.region}`} />
           ))}
         </div>
       </Section>

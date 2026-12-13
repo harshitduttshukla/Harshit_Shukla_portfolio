@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { BUSINESS_ID, breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { PERSON_ID, breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -20,7 +20,7 @@ export default function ContactPage() {
       <JsonLd
         data={[
           breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]),
-          { "@type": "ContactPage", url: absoluteUrl("/contact"), name: "Contact Harshit Shukla", about: { "@id": BUSINESS_ID } },
+          { "@type": "ContactPage", url: absoluteUrl("/contact"), name: "Contact Harshit Shukla", about: { "@id": PERSON_ID } },
         ]}
       />
     </main>

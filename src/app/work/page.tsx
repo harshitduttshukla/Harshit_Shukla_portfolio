@@ -32,7 +32,7 @@ export default function WorkPage() {
       <Section title="More case studies" label="Other work">
         <div className="card-grid">
           {caseStudies.filter((c) => !c.links.some((link) => /Live (website|application)/i.test(link.label))).map((c) => (
-            <LinkCard key={c.slug} href={`/work/${c.slug}`} title={c.name} text={c.summary} meta={c.category} />
+            <LinkCard key={c.slug} href={`/work/${c.slug}`} title={c.name} text={c.summary} meta={c.category} cta={`View the ${c.shortName} case study`} />
           ))}
         </div>
       </Section>

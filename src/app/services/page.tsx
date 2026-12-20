@@ -8,7 +8,7 @@ import { sentenceCase } from "@/lib/utils";
 export const metadata: Metadata = pageMetadata({
   title: "Services — Full-Stack, SaaS, AI Apps & SEO | Harshit Shukla",
   description:
-    "Freelance services from Harshit Shukla: full-stack and Next.js development, backend APIs, SaaS and MVPs, AI apps, business websites, DevOps and SEO. Remote, worldwide.",
+    "Freelance services by Harshit Shukla: full-stack and Next.js apps, APIs, SaaS MVPs, AI features, business websites, DevOps and SEO.",
   path: "/services",
 });
 

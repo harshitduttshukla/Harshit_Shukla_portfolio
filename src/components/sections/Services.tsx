@@ -1,6 +1,9 @@
-import { ArrowRight, ChevronDown, Phone } from "lucide-react";
+"use client";
+
+import { Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { SpriteIcon } from "@/components/ui/SpriteIcon";
 import { site } from "@/lib/site";
 import { sentenceCase } from "@/lib/utils";
 
@@ -71,15 +74,15 @@ const services = [
     icon: "chart-line-up",
     color: "ochre",
     slug: "seo-services",
-    title: "SEO Optimization",
+    title: "Search Engine Optimization",
     description:
       "Technical audits, on-page fixes, and Google Search Console reporting.",
     capabilities: [
       "Technical SEO audit",
-      "On-page SEO",
+      "On-page optimisation",
       "Schema markup",
       "Keyword research",
-      "Local SEO",
+      "Local search visibility",
       "GSC & GA4",
     ],
   },
@@ -94,7 +97,7 @@ const services = [
       "Business websites",
       "Product websites",
       "Responsive UI",
-      "SEO architecture",
+      "Search-ready architecture",
       "Performance optimization",
     ],
   },
@@ -117,18 +120,39 @@ const services = [
 
 type Service = (typeof services)[number];
 
-function ServiceRow({ service }: { service: Service }) {
+function ServiceRow({ service, isFirst }: { service: Service; isFirst: boolean }) {
   return (
     <details className="service-row" name="build-services">
       <summary className="service-row-summary">
         <span className="service-row-icon" data-color={service.color} aria-hidden="true">
-          <Image src={`/icons/services/${service.icon}.svg`} alt="" width={24} height={24} unoptimized />
+          {isFirst ? (
+            <Image
+              src={`/icons/services/${service.icon}.svg`}
+              alt=""
+              width={24}
+              height={24}
+              loading="eager"
+              priority
+              fetchPriority="high"
+              unoptimized
+            />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={`/icons/services/${service.icon}.svg`}
+              alt=""
+              width={24}
+              height={24}
+              loading="eager"
+              decoding="async"
+            />
+          )}
         </span>
         <span className="service-row-text">
           <strong>{service.title}</strong>
           <span className="service-row-description">{service.description}</span>
         </span>
-        <ChevronDown className="service-row-chevron" size={17} aria-hidden="true" />
+        <SpriteIcon name="chevron-down" size={17} className="service-row-chevron" />
       </summary>
       <div className="service-row-content">
         <ul className="capability-list" aria-label={`${service.title} capabilities`}>
@@ -137,7 +161,7 @@ function ServiceRow({ service }: { service: Service }) {
           ))}
         </ul>
         <Link href={`/services/${service.slug}`} className="text-link">
-          Explore {sentenceCase(service.title)} <ArrowRight size={15} aria-hidden="true" />
+          Explore {sentenceCase(service.title)} <SpriteIcon name="arrow-right" size={15} />
         </Link>
       </div>
     </details>
@@ -150,13 +174,13 @@ export function Services() {
       <div className="section-container">
         <h2 id="build-title">What I Can Build</h2>
         <div className="service-rows">
-          {services.map((service) => (
-            <ServiceRow key={service.slug} service={service} />
+          {services.map((service, index) => (
+            <ServiceRow key={service.slug} service={service} isFirst={index === 0} />
           ))}
         </div>
         <div className="build-section-actions">
           <Link href="/services" className="text-link">
-            See all services <ArrowRight size={15} aria-hidden="true" />
+            See all services <SpriteIcon name="arrow-right" size={15} />
           </Link>
           <a href={`tel:${site.phone.replace(/-/g, "")}`} className="build-section-call">
             <Phone size={14} aria-hidden="true" />

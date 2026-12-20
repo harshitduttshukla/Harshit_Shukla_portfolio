@@ -30,5 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...posts.map((p) => entry(`/blog/${p.slug}`, 0.6, "yearly", p.updated)),
     entry("/about", 0.6),
     entry("/contact", 0.7),
+    entry("/privacy-policy", 0.3, "yearly", "2026-12-20"),
+    entry("/terms", 0.3, "yearly", "2026-12-20"),
+    entry("/editorial-policy", 0.3, "yearly", "2026-12-20"),
   ];
 }

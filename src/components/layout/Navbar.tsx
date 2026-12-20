@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 const telHref = `tel:${site.phone.replace(/-/g, "")}`;
 const phoneLabel = site.phone.replace("+91-", "+91 ");
-import { BorderBeam } from "border-beam";
+import { BorderBeam } from "@/components/ui/BorderBeam";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -47,7 +47,7 @@ export function Navbar() {
   return (
     <>
       <nav className={`portfolio-nav ${isScrolled ? "scrolled" : ""}`} aria-label="Primary navigation">
-        <Link href="/" className="nav-logo" aria-label="Harshit Shukla, home">
+        <Link href="/" className="nav-logo">
           <Image
             src="/harshit-shukla-portrait.webp"
             alt=""
@@ -56,6 +56,7 @@ export function Navbar() {
             priority
             unoptimized
           />
+          <span className="sr-only">Harshit Shukla home</span>
         </Link>
         <div className="nav-desktop">
           <ul className="nav-links">
@@ -80,8 +81,9 @@ export function Navbar() {
           </div>
         </div>
         <div className="nav-actions menu-actions">
-          <a href={telHref} className="nav-phone nav-phone-icon" aria-label={`Call ${phoneLabel}`}>
+          <a href={telHref} className="nav-phone nav-phone-icon">
             <Phone size={17} aria-hidden="true" />
+            <span className="sr-only">Call {phoneLabel}</span>
           </a>
           <ThemeToggle />
           <button

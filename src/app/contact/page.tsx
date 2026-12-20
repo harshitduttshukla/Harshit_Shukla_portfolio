@@ -8,7 +8,7 @@ import { absoluteUrl } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Contact — Get a Free Quote | Harshit Shukla",
   description:
-    "Contact Harshit Shukla for a free quote on websites, web apps, SaaS, AI apps or SEO. Email, WhatsApp or the enquiry form. Working remotely with clients worldwide.",
+    "Contact Harshit Shukla for a free quote on websites, web apps, SaaS, AI apps or SEO via email, WhatsApp or the form. Remote worldwide.",
   path: "/contact",
 });
 

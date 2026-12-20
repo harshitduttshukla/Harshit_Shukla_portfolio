@@ -1492,6 +1492,12 @@ section[id] {
   font-size: 0.82rem;
 }
 
+.credentials-note {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 /* Contact */
 .contact-section {
   padding-block: var(--section-space);
@@ -1783,12 +1789,21 @@ section[id] {
 
 .footer-bottom {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem 1.25rem;
   padding-block: 1.25rem;
   border-top: 1px solid var(--border);
   color: var(--dim);
   font-size: 0.72rem;
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1rem;
 }
 
 .footer-bottom a {

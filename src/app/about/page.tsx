@@ -7,7 +7,7 @@ import { absoluteUrl } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "About Harshit Shukla — Freelance Developer, AI Engineer & SEO Specialist",
   description:
-    "About Harshit Shukla: freelance full-stack developer, AI engineer and SEO specialist with production experience in SaaS, dashboards and websites. Remote, worldwide.",
+    "About Harshit Shukla: freelance full-stack developer, AI engineer and SEO specialist building SaaS, dashboards and websites remotely.",
   path: "/about",
 });
 

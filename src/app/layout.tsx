@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { LinkClickTracker } from "@/components/analytics/LinkClickTracker";
 import { Navbar } from "@/components/layout/Navbar";
+import { IconSprite } from "@/components/ui/SpriteIcon";
 import { UIEnhancements } from "@/components/ui/UIEnhancements";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { personSchema, websiteSchema } from "@/lib/seo";
@@ -13,7 +14,7 @@ import { SITE_URL, site } from "@/lib/site";
 
 const title = "Harshit Shukla | Freelance Full-Stack Developer in India";
 const description =
-  "Hire Harshit Shukla for custom websites, Next.js applications, SaaS products, AI integrations and technical SEO. Available for remote projects worldwide.";
+  "Hire Harshit Shukla for custom websites, Next.js apps, SaaS products, AI integrations and technical SEO. Remote projects worldwide.";
 
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
@@ -58,14 +59,21 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        {gaId ? (
+          <>
+            <link rel="preconnect" href="https://www.googletagmanager.com" />
+            <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+          </>
+        ) : null}
+      </head>
+      <body>
         <script
           dangerouslySetInnerHTML={{
             __html: `try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}`,
           }}
         />
-      </head>
-      <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
+        <IconSprite />
         <Navbar />
         <div id="main-content">{children}</div>
         <UIEnhancements />

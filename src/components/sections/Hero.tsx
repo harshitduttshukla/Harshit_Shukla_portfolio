@@ -1,7 +1,10 @@
+"use client";
+
 import { formatInr, startingPrices } from "@/lib/pricing";
 import { BorderBeam } from "@/components/ui/BorderBeam";
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
+import { SpriteIcon } from "@/components/ui/SpriteIcon";
 import { Services } from "@/components/sections/Services";
 import { site } from "@/lib/site";
 
@@ -31,9 +34,7 @@ export function Hero() {
             <span>Bring Customers</span>
           </h1>
           <p className="hero-desc">
-            I’m Harshit Shukla, a freelance web developer in India. I build business websites, SaaS products and AI apps, and provide SEO services, all
-            designed and launched for you. Fast, mobile-first and set up to rank on
-            Google, with fixed quotes and a reply within one working day.
+            I’m Harshit Shukla, a freelance web developer in India. I build business websites, SaaS products, and AI apps. I also handle SEO services from design to launch. Every site is fast, mobile-first, and built to rank on Google, with fixed quotes and a reply within one working day.
           </p>
           <div className="hero-actions">
             <BorderBeam size="line" colorVariant="colorful" strength={1}>
@@ -45,7 +46,7 @@ export function Hero() {
               <MessageCircle size={17} aria-hidden="true" /> WhatsApp
             </a>
             <Link href="/contact" className="btn btn-secondary">
-              Get a Free Quote <ArrowUpRight size={17} aria-hidden="true" />
+              Get a Free Quote <SpriteIcon name="arrow-up-right" size={17} />
             </Link>
           </div>
           <div className="hero-availability">

@@ -1,4 +1,7 @@
-import { ArrowUpRight, Bot, Braces, ChevronDown, Cloud, Code2, Database, Server, Terminal } from "lucide-react";
+"use client";
+
+import { Bot, Braces, Cloud, Code2, Database, Server, Terminal } from "lucide-react";
+import { SpriteIcon } from "@/components/ui/SpriteIcon";
 
 const skillGroups = [
   {
@@ -55,7 +58,7 @@ export function Skills() {
                   <strong>{title}</strong>
                   <span className="service-row-description">{skills.slice(0, 3).join(", ")}</span>
                 </span>
-                <ChevronDown className="service-row-chevron" size={17} aria-hidden="true" />
+                <SpriteIcon name="chevron-down" size={17} className="service-row-chevron" />
               </summary>
               <div className="service-row-content">
                 <ul className="capability-list" aria-label={`${title} skills`}>
@@ -73,16 +76,16 @@ export function Skills() {
                 <strong>Data Structures &amp; Algorithms</strong>
                 <span className="service-row-description">C++ · 250+ problems solved</span>
               </span>
-              <ChevronDown className="service-row-chevron" size={17} aria-hidden="true" />
+              <SpriteIcon name="chevron-down" size={17} className="service-row-chevron" />
             </summary>
             <div className="service-row-content">
               <p className="toolkit-note">Practice includes Striver&apos;s A2Z DSA Sheet.</p>
               <div className="toolkit-links">
                 <a className="text-link" href="https://leetcode.com/u/harshitshukla6388/" target="_blank" rel="noopener noreferrer">
-                  LeetCode <ArrowUpRight size={14} aria-hidden="true" />
+                  LeetCode <SpriteIcon name="arrow-up-right" size={14} />
                 </a>
                 <a className="text-link" href="https://codeforces.com/profile/shukla.ji" target="_blank" rel="noopener noreferrer">
-                  Codeforces <ArrowUpRight size={14} aria-hidden="true" />
+                  Codeforces <SpriteIcon name="arrow-up-right" size={14} />
                 </a>
               </div>
             </div>

@@ -1,3 +1,6 @@
+"use client";
+
+import Link from "next/link";
 import { Award, CloudCog, GraduationCap } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -49,6 +52,13 @@ export function Certifications() {
         <div className="credentials-grid">
           {credentials.map((credential) => <CredentialCard key={credential.title} credential={credential} />)}
         </div>
+        <p className="credentials-note">
+          Verified certifications and{" "}
+          <Link href="/about" className="text-link">
+            author bio &amp; work history
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );

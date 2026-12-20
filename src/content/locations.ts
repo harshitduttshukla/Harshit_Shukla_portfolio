@@ -60,7 +60,7 @@ export const locations: Location[] = [
       { title: "Launch & support", text: "Go-live, handover and optional monthly support." },
     ],
     faqs: [
-      { q: "How much does it cost to hire a freelance web developer in India?", a: `My starter websites begin at ${formatInr(startingPrices.starterWebsite)}, business websites with SEO at ${formatInr(startingPrices.businessWebsite)}, and web apps or MVPs at ${formatInr(startingPrices.webApp)}. You get a fixed INR quote after a short call.` },
+      { q: "How much does it cost to hire a freelance web developer in India?", a: `My starter websites begin at ${formatInr(startingPrices.starterWebsite)}, business websites with search optimisation at ${formatInr(startingPrices.businessWebsite)}, and web apps or MVPs at ${formatInr(startingPrices.webApp)}. You get a fixed INR quote after a short call.` },
       { q: "Do you only work with clients in one city?", a: "No. I work remotely with clients all over India." },
       { q: "Who owns the code, domain and hosting?", a: "You do. The domain and hosting are registered in your name, the code lives in your repository, and full ownership transfers to you on payment." },
       { q: "Can you provide a GST invoice?", a: "Please mention it during scoping and we'll agree the invoicing details before the project starts." },
@@ -90,7 +90,7 @@ export const locations: Location[] = [
         label: "INR pricing",
         paragraphs: [
           "We start with a free call or WhatsApp chat about your goals, pages and features. I then send a written scope with milestones and a fixed price in Indian Rupees, so you know the total before any work begins.",
-          `Published starting prices: starter websites from ${formatInr(startingPrices.starterWebsite)}, business websites with SEO from ${formatInr(startingPrices.businessWebsite)}, web apps from ${formatInr(startingPrices.webApp)}, SaaS products from ${formatInr(startingPrices.saas)} and monthly SEO from ${formatInr(startingPrices.monthlySeo)}. The [pricing page](/pricing) lists what each includes, and the [website development cost guide](/blog/website-development-cost-india) explains what moves the price up or down.`,
+          `Published starting prices: starter websites from ${formatInr(startingPrices.starterWebsite)}, business websites with search optimisation from ${formatInr(startingPrices.businessWebsite)}, web apps from ${formatInr(startingPrices.webApp)}, SaaS products from ${formatInr(startingPrices.saas)} and monthly search optimisation from ${formatInr(startingPrices.monthlySeo)}. The [pricing page](/pricing) lists what each includes, and the [website development cost guide](/blog/website-development-cost-india) explains what moves the price up or down.`,
         ],
       },
       {
@@ -99,7 +99,7 @@ export const locations: Location[] = [
         paragraphs: [],
         list: [
           "Fixed-price project: scope, milestones and a fixed INR quote, paid as stages are delivered",
-          "Monthly support: updates, fixes, monitoring and SEO improvements after launch",
+          "Monthly support: updates, fixes, monitoring and search visibility improvements after launch",
           "Contract developer: I join your existing team, repository and tools for a set period",
         ],
       },
@@ -108,7 +108,7 @@ export const locations: Location[] = [
         label: "Handover",
         paragraphs: [
           "Your domain, hosting and code repository are set up in your name from day one, so you're never locked in to me. At launch you get the source code, setup notes and a walkthrough so another developer or your own team can continue.",
-          "After launch, optional monthly support covers updates, backups, forms, speed and SEO checks. My [website maintenance checklist](/blog/website-maintenance-checklist) shows what that involves.",
+          "After launch, optional monthly support covers updates, backups, forms, speed and search health checks. My [website maintenance checklist](/blog/website-maintenance-checklist) shows what that involves.",
         ],
       },
     ],

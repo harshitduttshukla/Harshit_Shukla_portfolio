@@ -160,7 +160,7 @@ export const services: Service[] = [
           "Integrations such as payments, CRMs, authentication or third-party APIs",
           "Migration work: URL mapping, redirects and content transfer from an old site",
           "Hosting on Vercel or self-hosted with Docker and Nginx on a cloud server",
-          "Ongoing maintenance, Core Web Vitals monitoring and SEO support after launch",
+          "Ongoing maintenance, Core Web Vitals monitoring and search performance support after launch",
         ],
       },
       {
@@ -359,7 +359,7 @@ export const services: Service[] = [
     h1: "SEO services by a developer who fixes the code, not just the report",
     intro: [
       "Most SEO audits end with a PDF of problems someone else must fix. I'm a full-stack developer as well as an SEO specialist, so I find the technical issues holding your site back and then fix them directly — rendering, speed, crawlability, metadata, internal links and structured data.",
-      "I also handle the content side: keyword research, search intent mapping, on-page optimisation and local SEO. I built an AI SEO content platform with keyword clustering and content maps, so I think about SEO as a system, not a checklist.",
+      "I also handle the content side: keyword research, search intent mapping, on-page optimisation and local SEO. I built an AI SEO content platform with keyword clustering and content maps, so I treat search visibility as a complete system, not a checklist.",
     ],
     problems: [
       "Pages aren't indexed, or Google shows the wrong page for your main keyword.",
@@ -381,7 +381,7 @@ export const services: Service[] = [
     updated: "2026-12-13",
     guides: ["why-website-not-showing-on-google", "core-web-vitals-guide", "schema-markup-guide-small-business", "wordpress-to-nextjs-migration-seo", "local-seo-checklist-small-business"],
     faqs: [
-      { q: "Can you guarantee a #1 ranking on Google?", a: "No — and no honest SEO can. Google's rankings depend on competition, algorithm updates and factors nobody controls. What I can do is remove technical barriers, improve relevance and track progress transparently in Search Console." },
+      { q: "Can you guarantee a #1 ranking on Google?", a: "No — and no honest specialist can. Google's rankings depend on competition, algorithm updates and factors nobody controls. What I can do is remove technical barriers, improve relevance and track progress transparently in Search Console." },
       { q: "How long does SEO take to show results?", a: "Technical fixes can be picked up within weeks of re-crawling. Ranking growth from content and authority usually takes several months, depending on competition." },
       { q: "Do you work on WordPress sites as well as Next.js?", a: "Yes. I can audit and fix WordPress, Next.js and most custom-built sites." },
       { q: "What's included in monthly SEO?", a: "Ongoing technical monitoring, on-page improvements, content recommendations or briefs, schema updates and a monthly report from Search Console and GA4." },
@@ -391,7 +391,7 @@ export const services: Service[] = [
   {
     slug: "website-development",
     name: "Business Website Development",
-    short: "Fast, SEO-ready business websites with forms and WhatsApp built in to turn visitors into enquiries.",
+    short: "Fast, search-ready business websites with forms and WhatsApp built in to turn visitors into enquiries.",
     metaTitle: "Business Website Development — Fast & SEO-Ready | Harshit Shukla",
     metaDescription:
       "Business website development that's fast, mobile-friendly and SEO-ready, with enquiry forms and WhatsApp built in. Remote for clients in India and worldwide.",

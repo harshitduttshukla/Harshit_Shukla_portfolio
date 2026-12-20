@@ -1,5 +1,7 @@
+"use client";
+
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { SpriteIcon } from "@/components/ui/SpriteIcon";
 
 const companies = [
   {
@@ -42,11 +44,11 @@ export function Companies() {
         <ul className="companies-grid">
           {companies.map((company) => (
             <li key={company.name}>
-              <a className="company-item" href={company.href}>
+              <a className="company-item" href={company.href} rel="nofollow">
                 <span className="company-heading">
                   <Image className="company-mark" src={`/companies/${company.logo}.webp`} alt="" width={34} height={34} unoptimized />
                   <strong className="company-name">{company.name}</strong>
-                  <ArrowUpRight size={14} aria-hidden="true" />
+                  <SpriteIcon name="arrow-up-right" size={14} />
                 </span>
                 <span className="company-description">{company.detail}</span>
               </a>

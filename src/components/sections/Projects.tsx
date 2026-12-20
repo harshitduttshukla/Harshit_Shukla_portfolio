@@ -1,5 +1,7 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { SpriteIcon } from "@/components/ui/SpriteIcon";
 import { liveProjects } from "@/content/caseStudies";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -19,7 +21,7 @@ export function Projects() {
           ))}
         </div>
         <Link href="/work" className="text-link" style={{ display: "inline-flex", marginTop: "2rem" }}>
-          View all case studies <ArrowRight size={16} aria-hidden="true" />
+          View all case studies <SpriteIcon name="arrow-right" size={16} />
         </Link>
       </div>
     </section>

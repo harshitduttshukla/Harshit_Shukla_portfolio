@@ -62,8 +62,8 @@ const basePosts: Post[] = [
           "These are my own published starting prices as a freelance developer, not market averages. Other developers and agencies price differently, and every project gets a fixed quote after scoping:",
         ],
         list: [
-          `Starter website (up to 5 pages, mobile-friendly, contact form and WhatsApp button, basic on-page SEO): from ${formatInr(startingPrices.starterWebsite)}`,
-          `Business website with SEO (service and location pages, technical SEO and schema, analytics setup): from ${formatInr(startingPrices.businessWebsite)}`,
+          `Starter website (up to 5 pages, mobile-friendly, contact form and WhatsApp button, basic on-page optimisation): from ${formatInr(startingPrices.starterWebsite)}`,
+          `Business website with search optimisation (service and location pages, technical SEO and schema, analytics setup): from ${formatInr(startingPrices.businessWebsite)}`,
           `Web app or MVP (logins, roles, custom backend and database, admin dashboard): from ${formatInr(startingPrices.webApp)}`,
           `SaaS product (multi-tenant architecture, subscription-ready billing, role-based dashboards): from ${formatInr(startingPrices.saas)}`,
           `AI feature such as a chatbot or document workflow: from ${formatInr(startingPrices.aiFeature)}`,
@@ -73,7 +73,7 @@ const basePosts: Post[] = [
       {
         heading: "Basic vs custom business websites",
         paragraphs: [
-          "A basic website uses a simple layout to present who you are, what you do and how to contact you. A custom business website is planned around what customers search for: a separate page for each service, stronger calls to action, structured data and speed work, so it can bring in enquiries from Google. The difference in price is mostly the extra planning, page designs and SEO work.",
+          "A basic website uses a simple layout to present who you are, what you do and how to contact you. A custom business website is planned around what customers search for: a separate page for each service, stronger calls to action, structured data and speed work, so it can bring in enquiries from Google. The difference in price is mostly the extra planning, page designs and search optimisation work.",
         ],
       },
       {
@@ -111,16 +111,16 @@ const basePosts: Post[] = [
       {
         heading: "SEO costs",
         paragraphs: [
-          `Building an SEO-ready site is a one-time cost; growing rankings is ongoing work. My [SEO services](/services/seo-services) start at ${formatInr(startingPrices.seoAudit)} for a technical audit with priority fixes, and ${formatInr(startingPrices.monthlySeo)} per month for ongoing SEO. Be wary of anyone who guarantees a #1 ranking.`,
+          `Building a search-ready site is a one-time cost; growing organic traffic is ongoing work. My [SEO services](/services/seo-services) start at ${formatInr(startingPrices.seoAudit)} for a technical audit with priority fixes, and ${formatInr(startingPrices.monthlySeo)} per month for ongoing search optimisation. Be wary of anyone who guarantees a #1 ranking.`,
         ],
       },
       {
         heading: "One-time vs recurring expenses",
         paragraphs: [],
         list: [
-          "One-time: planning, design, development, content entry, initial SEO setup, launch",
+          "One-time: planning, design, development, content entry, initial search setup, launch",
           "Yearly: domain renewal, hosting (often billed monthly or yearly), paid plugins or licences",
-          "Monthly (optional): maintenance and support, ongoing SEO, AI or messaging usage",
+          "Monthly (optional): maintenance and support, ongoing search growth, AI or messaging usage",
         ],
       },
       {
@@ -129,7 +129,7 @@ const basePosts: Post[] = [
         list: [
           "No mobile optimisation, so most Indian visitors get a poor experience",
           "Heavy themes and plugins that make the site slow",
-          "No SEO groundwork, so the site never appears in search",
+          "No search groundwork, so the site never appears on Google",
           "The domain or hosting registered in the developer's name, not yours",
         ],
       },
@@ -141,8 +141,8 @@ const basePosts: Post[] = [
       },
     ],
     faqs: [
-      { q: "How much does a basic website cost in India?", a: `Prices vary widely between freelancers and agencies. My starter websites begin at ${formatInr(startingPrices.starterWebsite)} for up to five pages with a contact form, WhatsApp button and basic SEO.` },
-      { q: "Is a website a one-time cost?", a: "The build is usually a one-time cost, but domain renewal and hosting recur every year, and maintenance or SEO support is ongoing if you choose it." },
+      { q: "How much does a basic website cost in India?", a: `Prices vary widely between freelancers and agencies. My starter websites begin at ${formatInr(startingPrices.starterWebsite)} for up to five pages with a contact form, WhatsApp button and basic on-page optimisation.` },
+      { q: "Is a website a one-time cost?", a: "The build is usually a one-time cost, but domain renewal and hosting recur every year, and maintenance or search support is ongoing if you choose it." },
       { q: "Do I pay for hosting separately?", a: "Usually yes. Hosting and the domain should be registered in your name and billed by the provider, so you keep full control. Small static sites can often use free or low-cost hosting tiers." },
     ],
     relatedServices: ["website-development", "seo-services"],

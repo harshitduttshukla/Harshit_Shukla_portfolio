@@ -1,25 +1,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
+import { CtaBand, CtaButtons } from "@/components/pages/CtaBand";
+import { SpriteIcon } from "@/components/ui/SpriteIcon";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, faqSchema, type Crumb, type Faq } from "@/lib/seo";
-import { site } from "@/lib/site";
 import { RichText } from "@/components/content/RichText";
 import type { DetailBlock } from "@/content/types";
 
-export function CtaButtons() {
-  return (
-    <div className="hero-actions">
-      <Link href="/contact" className="btn btn-primary">
-        Get a free quote <ArrowUpRight size={17} aria-hidden="true" />
-      </Link>
-      <a href={site.whatsapp} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-        <MessageCircle size={17} aria-hidden="true" /> WhatsApp me
-      </a>
-    </div>
-  );
-}
+export { CtaBand, CtaButtons };
 
 type SectionProps = { title: string; label?: string; children: ReactNode; surface?: boolean; id?: string };
 
@@ -50,21 +39,6 @@ export function FaqSection({ faqs, title = "Frequently asked questions" }: { faq
   );
 }
 
-export function CtaBand({
-  title = "Have a project in mind?",
-  text = "Tell me what you're building. I reply within one working day with next steps — wherever you are in the world.",
-}: { title?: string; text?: string }) {
-  return (
-    <section className="cta-band">
-      <div className="section-container">
-        <h2>{title}</h2>
-        <p>{text}</p>
-        <CtaButtons />
-      </div>
-    </section>
-  );
-}
-
 /** Default call-to-action text that matches the destination type. */
 function defaultCta(href: string): string {
   if (href.startsWith("/work/")) return "Read case study";
@@ -83,7 +57,7 @@ export function LinkCard({ href, title, text, meta, cta }: { href: string; title
       </h3>
       <p>{text}</p>
       <Link href={href} className="text-link">
-        {cta ?? defaultCta(href)} <ArrowRight size={15} aria-hidden="true" />
+        {cta ?? defaultCta(href)} <SpriteIcon name="arrow-right" size={15} />
       </Link>
     </article>
   );

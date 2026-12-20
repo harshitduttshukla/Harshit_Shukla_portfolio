@@ -1,10 +1,13 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowUpRight, Gauge, Layers3, Search } from "lucide-react";
+import { Gauge, Layers3, Search } from "lucide-react";
+import { SpriteIcon } from "@/components/ui/SpriteIcon";
 
 const strengths = [
   { icon: Layers3, text: "From interface to deployment" },
   { icon: Gauge, text: "Responsive, fast interfaces" },
-  { icon: Search, text: "Technical SEO built in" },
+  { icon: Search, text: "Built for search visibility" },
 ];
 
 export function WorkWithMe() {
@@ -24,7 +27,7 @@ export function WorkWithMe() {
             <p className="work-engagement-status"><span className="status-dot" aria-hidden="true" /> Available for work</p>
             <p>Project builds, ongoing development, and full-time engineering roles.</p>
             <Link className="btn btn-primary work-contact" href="/contact">
-              Discuss a project <ArrowUpRight size={15} aria-hidden="true" />
+              Discuss a project <SpriteIcon name="arrow-up-right" size={15} />
             </Link>
           </div>
         </div>

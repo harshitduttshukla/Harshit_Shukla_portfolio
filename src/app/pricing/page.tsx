@@ -8,17 +8,17 @@ import { absoluteUrl } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Pricing — Websites, Web Apps, SaaS & SEO Packages | Harshit Shukla",
   description:
-    "Starting prices for business websites, web apps, SaaS MVPs, AI features and SEO from freelance developer Harshit Shukla. INR for India; USD, GBP or AED internationally.",
+    "Starting prices for business websites, web apps, SaaS MVPs, AI features and SEO from Harshit Shukla. INR in India; USD, GBP or AED globally.",
   path: "/pricing",
 });
 
 const packages = [
-  { name: "Starter Website", unit: "", forWho: "Small businesses and professionals who need a credible online presence.", items: ["Up to 5 pages", "Mobile-friendly design", "Contact form & WhatsApp button", "Basic on-page SEO"], service: "website-development", amount: startingPrices.starterWebsite },
+  { name: "Starter Website", unit: "", forWho: "Small businesses and professionals who need a credible online presence.", items: ["Up to 5 pages", "Mobile-friendly design", "Contact form & WhatsApp button", "Basic on-page optimisation"], service: "website-development", amount: startingPrices.starterWebsite },
   { name: "Business Website + SEO", unit: "", forWho: "Service businesses that want the website to bring in enquiries.", items: ["Service and location pages", "Technical SEO & schema", "GA4 & Search Console setup", "Speed optimisation"], service: "website-development", amount: startingPrices.businessWebsite },
   { name: "Web App / MVP", unit: "", forWho: "Startups and businesses that need logins, dashboards or workflows.", items: ["Authentication & roles", "Custom backend & database", "Admin dashboard", "Deployment"], service: "full-stack-development", amount: startingPrices.webApp },
   { name: "SaaS Product", unit: "", forWho: "Founders building a multi-tenant subscription product.", items: ["Multi-tenant architecture", "Subscription-ready billing", "Role-based dashboards", "Cloud deployment & CI/CD"], service: "saas-development", amount: startingPrices.saas },
   { name: "AI Feature", unit: "", forWho: "Products adding a chatbot, agent or document workflow.", items: ["Use-case scoping", "LLM integration (Claude, OpenAI, Gemini)", "Human-approval steps", "Cost & quality controls"], service: "ai-app-development", amount: startingPrices.aiFeature },
-  { name: "SEO Audit + Fixes", unit: "", forWho: "Existing websites that aren't ranking or indexing properly.", items: ["Technical SEO audit", "Priority fixes implemented", "Metadata & schema", "Action plan"], service: "seo-services", amount: startingPrices.seoAudit },
+  { name: "SEO Audit + Fixes", unit: "", forWho: "Existing websites that aren't ranking or indexing properly.", items: ["Technical site audit", "Priority fixes implemented", "Metadata & schema", "Action plan"], service: "seo-services", amount: startingPrices.seoAudit },
   { name: "Monthly SEO", unit: "/month", forWho: "Businesses investing in steady organic growth.", items: ["Technical monitoring", "On-page improvements", "Content recommendations", "Monthly GSC/GA4 report"], service: "seo-services", amount: startingPrices.monthlySeo },
 ];
 

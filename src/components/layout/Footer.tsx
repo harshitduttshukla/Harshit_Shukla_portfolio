@@ -81,6 +81,7 @@ export function Footer() {
             <Link href="/privacy-policy">Privacy Policy</Link>
             <Link href="/terms">Terms of Service</Link>
             <Link href="/editorial-policy">Editorial Policy</Link>
+            <a href="/llms.txt">llms.txt</a>
           </nav>
           <a href="#main-content">Back to top <ArrowUp size={14} aria-hidden="true" /></a>
         </div>

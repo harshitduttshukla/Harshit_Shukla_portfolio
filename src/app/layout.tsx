@@ -59,6 +59,8 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="llms-txt" href="/llms.txt" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
         {gaId ? (
           <>
             <link rel="preconnect" href="https://www.googletagmanager.com" />

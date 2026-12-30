@@ -57,6 +57,7 @@
 - [How to build a landing page that converts visitors into enquiries](https://harshitshukla.dev/blog/landing-page-that-converts): The essential elements of a landing page that converts: clear headline, proof, a single call to action, speed and mobile design, with a practical checklist.
 - [WordPress to Next.js migration: a practical SEO checklist](https://harshitshukla.dev/blog/wordpress-to-nextjs-migration-seo): A step-by-step WordPress to Next.js migration checklist: URL inventory, redirect mapping, metadata, sitemaps, structured data, launch checks and rollback planning.
 - [How to optimise your Google Business Profile to get more calls](https://harshitshukla.dev/blog/google-business-profile-optimization): Step-by-step tips to optimise your Google Business Profile: categories, services, photos, reviews, posts and consistency with your website for better local rankings.
+- [Technical SEO Audit Checklist: A Developer's Guide to Finding and Fixing SEO Issues](https://harshitshukla.dev/blog/technical-seo-audit-checklist): How to perform a technical SEO audit with practical Next.js examples, crawlability checks, indexing fixes, Core Web Vitals and developer tools.
 
 ## Contact
 - [Contact page](https://harshitshukla.dev/contact)

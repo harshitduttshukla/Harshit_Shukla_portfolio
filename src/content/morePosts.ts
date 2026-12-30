@@ -359,6 +359,7 @@ export const morePosts: Post[] = [
         heading: "How much do Core Web Vitals affect rankings?",
         paragraphs: [
           "Core Web Vitals are part of the page experience signals Google uses, but [Google's documentation](https://developers.google.com/search/docs/appearance/core-web-vitals) is clear that relevant, helpful content matters more. Treat passing Core Web Vitals as a baseline for a good experience and better conversions, not as a shortcut to rankings.",
+          "Performance is only one part of a site's technical health. My [technical SEO audit checklist](/blog/technical-seo-audit-checklist) covers the crawling, indexing, rendering and canonical checks to run alongside it.",
         ],
       },
       {
@@ -656,6 +657,7 @@ export const morePosts: Post[] = [
         heading: "Why maintenance matters for SEO",
         paragraphs: [
           "Broken pages, slow loading and accidental `noindex` tags can quietly remove pages from Google. A monthly look at Search Console's Pages report catches most of these early; my guide to [why a website isn't showing on Google](/blog/why-website-not-showing-on-google) lists the usual causes, and the [Core Web Vitals guide](/blog/core-web-vitals-guide) covers speed checks.",
+          "After a redesign, migration or framework upgrade, a monthly check isn't enough; work through a [full technical audit walkthrough](/blog/technical-seo-audit-checklist) instead.",
         ],
       },
       {
@@ -921,6 +923,9 @@ export const morePosts: Post[] = [
           "List pages with external backlinks, from Search Console's Links report or a backlink tool",
           "Record Core Web Vitals and the Pages (indexing) report, so you know which problems already existed",
           "Note structured data types produced by your SEO plugin (for example Yoast or Rank Math)",
+        ],
+        after: [
+          "Run the same checks on the staging build before launch. My [developer's guide to auditing crawling, indexing and rendering](/blog/technical-seo-audit-checklist) lists them in priority order, with Next.js examples.",
         ],
       },
       {

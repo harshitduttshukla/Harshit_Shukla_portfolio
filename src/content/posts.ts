@@ -2,10 +2,33 @@ import { formatInr, startingPrices } from "@/lib/pricing";
 import type { Faq } from "@/lib/seo";
 import { plainText } from "@/components/content/RichText";
 import { morePosts } from "./morePosts";
+import { technicalSeoAuditPost } from "./technicalSeoAuditPost";
+
+/** Ids of the article visuals rendered by components/content/ArticleCharts. */
+export type ChartId =
+  | "search-workflow"
+  | "mobile-cwv-trend"
+  | "page-weight-cwv"
+  | "cwv-thresholds"
+  | "seo-priorities"
+  | "seo-roadmap";
+
+/**
+ * Ordered content blocks for long-form articles that need sub-headings, tables,
+ * several code samples or charts within one section. Text supports RichText markup.
+ * Code `content` is rendered as escaped text only — it is never executed.
+ */
+export type PostBlock =
+  | { type: "p"; text: string }
+  | { type: "h3"; text: string }
+  | { type: "list"; items: string[]; ordered?: boolean }
+  | { type: "code"; language: string; content: string }
+  | { type: "table"; caption: string; head: string[]; rows: string[][]; numeric?: number[] }
+  | { type: "chart"; chart: ChartId };
 
 /**
  * paragraphs/list items support inline [text](/link) and `code` markup.
- * Render order: paragraphs → list → code block → `after` paragraphs.
+ * Render order: paragraphs → list → code block → `after` paragraphs → blocks.
  */
 export type PostSection = {
   heading: string;
@@ -13,6 +36,7 @@ export type PostSection = {
   list?: string[];
   after?: string[];
   code?: { language: string; content: string };
+  blocks?: PostBlock[];
 };
 
 export type Post = {
@@ -23,7 +47,13 @@ export type Post = {
   published: string;
   updated: string;
   tags: string[];
+  /** Article category, shown as the eyebrow and emitted as articleSection. Defaults to tags[0] for display. */
+  category?: string;
   intro: string;
+  /** Opening paragraphs rendered at the top of the article body, before the table of contents. */
+  lead?: string[];
+  /** Render a table of contents linking to each section heading. */
+  toc?: boolean;
   sections: PostSection[];
   relatedServices: string[];
   /** Visible FAQ (also emitted as FAQPage JSON-LD). Plain text only. */
@@ -278,13 +308,41 @@ const basePosts: Post[] = [
   },
 ];
 
-export const posts: Post[] = [...basePosts, ...morePosts];
+export const posts: Post[] = [...basePosts, ...morePosts, technicalSeoAuditPost];
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 
+/** Stable anchor id for a section heading (used by the table of contents). */
+export function headingId(heading: string): string {
+  return heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/** Readable prose in a block. Code samples are excluded: they are scanned, not read word by word. */
+function blockText(block: PostBlock): string[] {
+  switch (block.type) {
+    case "p":
+    case "h3":
+      return [block.text];
+    case "list":
+      return block.items;
+    case "table":
+      return [block.caption, ...block.head, ...block.rows.flat()];
+    default:
+      return [];
+  }
+}
+
 export function readingTime(post: Post): number {
   const text = plainText(
-    [post.intro, ...post.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...(s.list ?? []), ...(s.after ?? [])]), ...(post.faqs ?? []).flatMap((f) => [f.q, f.a])].join(" "),
+    [
+      post.intro,
+      ...(post.lead ?? []),
+      ...post.sections.flatMap((s) => [s.heading, ...s.paragraphs, ...(s.list ?? []), ...(s.after ?? []), ...(s.blocks ?? []).flatMap(blockText)]),
+      ...(post.faqs ?? []).flatMap((f) => [f.q, f.a]),
+    ].join(" "),
   );
   return Math.max(1, Math.round(text.split(/\s+/).length / 220));
 }

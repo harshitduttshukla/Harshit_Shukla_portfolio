@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PostBlocks } from "@/components/content/PostBlocks";
 import { RichText } from "@/components/content/RichText";
 import { LinkCard, PageShell, Section } from "@/components/pages/PageParts";
-import { getPost, posts, readingTime } from "@/content/posts";
+import { getPost, headingId, posts, readingTime } from "@/content/posts";
 import { getService } from "@/content/services";
 import { PERSON_ID, WEBSITE_ID, pageMetadata } from "@/lib/seo";
 import { SITE_URL, absoluteUrl, site } from "@/lib/site";
@@ -57,6 +58,7 @@ export default async function PostPage({ params }: Props) {
     mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(path) },
     image: absoluteUrl(site.ogImage),
     keywords: post.tags.join(", "),
+    ...(post.category ? { articleSection: post.category } : {}),
     inLanguage: "en",
   };
 
@@ -67,7 +69,7 @@ export default async function PostPage({ params }: Props) {
         { name: "Blog", path: "/blog" },
         { name: post.title, path },
       ]}
-      eyebrow={post.tags[0]}
+      eyebrow={post.category ?? post.tags[0]}
       title={post.title}
       intro={[post.intro]}
       faqs={post.faqs}
@@ -84,9 +86,20 @@ export default async function PostPage({ params }: Props) {
       <section className="page-section">
         <div className="section-container">
           <article className="prose-article">
+            {post.lead?.map((p) => <p key={p}><RichText text={p} /></p>)}
+            {post.toc ? (
+              <nav className="post-toc" aria-labelledby="post-toc-title">
+                <p className="post-toc-title" id="post-toc-title">In this guide</p>
+                <ol>
+                  {post.sections.map((s) => (
+                    <li key={s.heading}><a href={`#${headingId(s.heading)}`}>{s.heading}</a></li>
+                  ))}
+                </ol>
+              </nav>
+            ) : null}
             {post.sections.map((s) => (
               <div key={s.heading}>
-                <h2>{s.heading}</h2>
+                <h2 id={headingId(s.heading)}>{s.heading}</h2>
                 {s.paragraphs.map((p) => <p key={p}><RichText text={p} /></p>)}
                 {s.list ? (
                   <ul>
@@ -97,6 +110,7 @@ export default async function PostPage({ params }: Props) {
                   <pre><code data-language={s.code.language}>{s.code.content}</code></pre>
                 ) : null}
                 {s.after?.map((p) => <p key={p}><RichText text={p} /></p>)}
+                {s.blocks ? <PostBlocks blocks={s.blocks} /> : null}
               </div>
             ))}
           </article>
